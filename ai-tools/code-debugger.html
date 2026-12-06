@@ -1125,6 +1125,10 @@ animation-iteration-count: 1 !important;
   ]
 }
 </script>
+<!-- ✅ AdSense -->
+<meta name="google-adsense-account" content="ca-pub-3467938689807252">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3467938689807252"
+crossorigin="anonymous"></script>
 </head>
 
   <body>
@@ -1568,6 +1572,7 @@ animation-iteration-count: 1 !important;
         const API_ENDPOINT_GENERATE = "/api/generate";
         const API_ENDPOINT_CHAT = "/api/chat";
         const API_ENDPOINT_HEALTH = "/api/health";
+        try { fetch(API_BASE_URL + API_ENDPOINT_HEALTH, { mode: "no-cors" }).catch(() => {}); } catch (_) {}
 
 /* ---------- Mobile nav (same behavior as homepage) ---------- */
         const menuToggle = document.querySelector(".menu-toggle");
@@ -1782,7 +1787,7 @@ animation-iteration-count: 1 !important;
             renderText(data.content);
           } catch (err) {
             if (err instanceof TypeError) {
-              showErrorState("Unable to connect to the service. Please try again later.");
+              showErrorState("The AI service is waking up or temporarily unreachable. Please wait 15–30 seconds and try again.");
             } else if (err.message && err.message !== "api-error" && err.message !== "bad-response") {
               showErrorState(err.message);
             } else {

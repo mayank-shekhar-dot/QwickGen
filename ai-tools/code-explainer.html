@@ -1125,6 +1125,10 @@ animation-iteration-count: 1 !important;
   ]
 }
 </script>
+<!-- ✅ AdSense -->
+<meta name="google-adsense-account" content="ca-pub-3467938689807252">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3467938689807252"
+crossorigin="anonymous"></script>
 </head>
 
   <body>
@@ -1367,6 +1371,34 @@ animation-iteration-count: 1 !important;
         </div>
       </section>
 
+      <!-- PRACTICAL EXAMPLES & TIPS -->
+      <section class="section" aria-labelledby="examples-title">
+        <div class="container">
+          <div class="section-header" style="justify-content: center; text-align: center; flex-direction: column; align-items: center;">
+            <p class="section-kicker">Learn by example</p>
+            <h2 id="examples-title">How to Get Clearer Code Explanations</h2>
+          </div>
+          <div class="related-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+            <article class="tool-card">
+              <h3>1. Include Complete Functions</h3>
+              <p>Paste the full function signature and any helper variables it relies on. Explaining an isolated loop without its input parameters often hides why a condition exists.</p>
+            </article>
+            <article class="tool-card">
+              <h3>2. Specify Your Experience Level</h3>
+              <p>If you are a beginner learning Python, JavaScript, or C++, choose a beginner-friendly or line-by-line depth so unfamiliar concepts like closures, recursion, or list comprehensions are broken down step by step.</p>
+            </article>
+            <article class="tool-card">
+              <h3>3. Watch for Edge Cases &amp; Time Complexity</h3>
+              <p>Use the explanation to spot hidden assumptions—such as empty array handling, null checks, or nested loops (O(n²))—before copying code into your own project or assignment.</p>
+            </article>
+            <article class="tool-card">
+              <h3>4. Remove Secrets Before Pasting</h3>
+              <p>Always replace API keys, database passwords, tokens, and private URLs with placeholder values like <code>YOUR_API_KEY</code> before analyzing any snippet online.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- FAQ -->
       <section class="section section-muted" aria-labelledby="faq-title">
         <div class="container faq-layout">
@@ -1381,7 +1413,7 @@ animation-iteration-count: 1 !important;
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1">
-                <div><p>A tool that provides a plain-language explanation of a code snippet you provide.</p></div>
+                <div><p>The QuickGenAI Code Explainer is a free learning and productivity tool that breaks down complex or unfamiliar code snippets into clear, plain-English explanations. It helps students, beginners, and developers understand control flow, function logic, data structures, and potential pitfalls without spending hours reading dense documentation.</p></div>
               </div>
             </div>
             <div class="faq-item">
@@ -1390,7 +1422,7 @@ animation-iteration-count: 1 !important;
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2">
-                <div><p>Storage practices may vary; review the site's privacy policy before submitting sensitive code.</p></div>
+                <div><p>QuickGenAI processes your snippet only to generate the explanation and does not publish your inputs publicly. Still, as a best practice, avoid pasting proprietary source code, passwords, or API keys—use placeholder values instead, and check our Privacy Policy for full details.</p></div>
               </div>
             </div>
             <div class="faq-item">
@@ -1399,7 +1431,7 @@ animation-iteration-count: 1 !important;
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3">
-                <div><p>Check the language selector for the currently supported options.</p></div>
+                <div><p>You can explain snippets written in Python, JavaScript, TypeScript, Java, C, C++, C#, PHP, Go, SQL, HTML/CSS, and Bash. Select your language from the dropdown for more accurate syntax and idiom explanations, or leave it on auto-detect.</p></div>
               </div>
             </div>
             <div class="faq-item">
@@ -1408,7 +1440,7 @@ animation-iteration-count: 1 !important;
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4">
-                <div><p>Results depend on what the underlying service supports and how the snippet is written.</p></div>
+                <div><p>It works best on self-contained functions, algorithms, SQL queries, regex patterns, and configuration blocks up to a few hundred lines. For very large multi-file codebases, break the logic down one function or module at a time for the clearest results.</p></div>
               </div>
             </div>
             <div class="faq-item">
@@ -1417,7 +1449,7 @@ animation-iteration-count: 1 !important;
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5">
-                <div><p>Use the Copy button below the explanation.</p></div>
+                <div><p>Once the explanation appears in the output panel, click the Copy button below the result to copy the formatted text directly to your clipboard for your study notes, README, or code review comments.</p></div>
               </div>
             </div>
           </div>
@@ -1566,6 +1598,7 @@ animation-iteration-count: 1 !important;
         const API_ENDPOINT_GENERATE = "/api/generate";
         const API_ENDPOINT_CHAT = "/api/chat";
         const API_ENDPOINT_HEALTH = "/api/health";
+        try { fetch(API_BASE_URL + API_ENDPOINT_HEALTH, { mode: "no-cors" }).catch(() => {}); } catch (_) {}
 
 /* ---------- Mobile nav (same behavior as homepage) ---------- */
         const menuToggle = document.querySelector(".menu-toggle");
@@ -1780,7 +1813,7 @@ animation-iteration-count: 1 !important;
             renderText(data.content);
           } catch (err) {
             if (err instanceof TypeError) {
-              showErrorState("Unable to connect to the service. Please try again later.");
+              showErrorState("The AI service is waking up or temporarily unreachable. Please wait 15–30 seconds and try again.");
             } else if (err.message && err.message !== "api-error" && err.message !== "bad-response") {
               showErrorState(err.message);
             } else {
