@@ -1039,6 +1039,24 @@ header, .site-header { backdrop-filter: blur(14px); -webkit-backdrop-filter: blu
 .blog-card:hover, .tool-card:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08); border-color: #cbd5e1; }
 .nav-cta { border-radius: 999px; font-weight: 600; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.24); transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.34); }
+
+/* === Unified AdSense-First Editorial UI/UX (Slate + Indigo + Emerald) === */
+:root { --brand-indigo: #4338ca; --brand-teal: #0d9488; --brand-ink: #0f172a; --surface: #f8fafc; }
+body { background: var(--surface); color: var(--brand-ink); -webkit-font-smoothing: antialiased; }
+.hero { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0f766e 100%) !important; }
+.hero-badge { background: rgba(20, 184, 166, 0.16) !important; border-color: rgba(94, 234, 212, 0.35) !important; color: #ccfbf1 !important; }
+.hero-title-gradient { background: linear-gradient(90deg, #93c5fd, #5eead4) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; }
+.btn-primary { background: #ffffff !important; color: #0f172a !important; font-weight: 700 !important; border-radius: 10px !important; }
+.btn-ghost { border-color: rgba(255,255,255,0.3) !important; border-radius: 10px !important; }
+.section-white { background: #ffffff; }
+.section-gray { background: #f1f5f9; }
+.blog-card, .tool-card { border-radius: 16px !important; border: 1px solid #e2e8f0 !important; background: #ffffff !important; }
+.blog-card:hover, .tool-card:hover { border-color: #818cf8 !important; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08) !important; }
+.card-read-more { color: #0d9488 !important; font-weight: 600 !important; }
+.nav-cta { background: linear-gradient(135deg, #4338ca, #0d9488) !important; color: #ffffff !important; }
+footer, #footer { background: #0b1120 !important; color: #cbd5e1 !important; }
+footer a, #footer a { color: #94a3b8; transition: color 0.15s ease; }
+footer a:hover, #footer a:hover { color: #5eead4 !important; }
 </style>
 </head>
 <body>
@@ -1372,7 +1390,7 @@ header, .site-header { backdrop-filter: blur(14px); -webkit-backdrop-filter: blu
     <div class="trending-grid">
       <article class="blog-card">
         <div class="card-img-wrap">
-          <a href="https://quickgenai.in/jobs-that-will-survive-ai-2025-breakdown">
+          <a href="https://quickgenai.in/core-web-vitals-lcp-cls-inp-explained">
             <img src="https://quickgenai.in/images/jobs-survive-ai-og.jpg" alt="Jobs that will and will not survive AI" loading="lazy"/>
           </a>
           <div class="trend-rank">01</div>
@@ -1506,7 +1524,7 @@ header, .site-header { backdrop-filter: blur(14px); -webkit-backdrop-filter: blu
           </div>
           <span class="tool-badge" style="background:#fce7f3;color:#be185d;">Most loved</span>
         </div>
-        <div class="tool-name">Image Generator</div>
+        <div class="tool-name">Code Generator</div>
         <div class="tool-desc">Turn ideas into stunning visuals instantly with AI image generation tools.</div>
       </div>
     </div>
@@ -1738,9 +1756,9 @@ header, .site-header { backdrop-filter: blur(14px); -webkit-backdrop-filter: blu
         <h5>AI Tools</h5>
         <ul>
           <li><a href="https://quickgenai.in/ai-tools/code-generator">Code Generator</a></li>
-          <li><a href="https://quickgenai.in/ai-tools/hook-generator">Hook Generator</a></li>
-          <li><a href="https://quickgenai.in/ai-tools/imgpro">Image Generator</a></li>
-          <li><a href="https://quickgenai.in/ai-tools/keyword-generator">Keyword Generator</a></li>
+          <li><a href="https://quickgenai.in/ai-tools/code-explainer">Code Explainer</a></li>
+          <li><a href="https://quickgenai.in/ai-tools/code-generator">Code Generator</a></li>
+          <li><a href="https://quickgenai.in/ai-tools/email-generator">Email Generator</a></li>
           <li><a href="https://quickgenai.in/ai-tools/sql-generator">SQL Generator</a></li>
         </ul>
       </div>
