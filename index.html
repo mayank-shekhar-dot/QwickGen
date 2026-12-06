@@ -1028,6 +1028,17 @@ font-family: inherit; transition: color 0.15s;
 .footer-bottom { flex-direction: column; text-align: center; }
 .footer-legal { flex-wrap: wrap; justify-content: center; }
 }
+/* === Professional Editorial UI Polish === */
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+header, .site-header { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(255,255,255,0.92); border-bottom: 1px solid rgba(226,232,240,0.85); }
+.hero { background: radial-gradient(circle at 20% 20%, #1e3a8a 0%, #0f172a 55%, #020617 100%); }
+.hero-title { letter-spacing: -0.03em; line-height: 1.12; }
+.hero-stats { gap: 16px; margin-top: 36px; }
+.hero-stat { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 14px 24px; backdrop-filter: blur(8px); min-width: 135px; }
+.blog-card, .tool-card, .highlight-card { border: 1px solid #e2e8f0; transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; }
+.blog-card:hover, .tool-card:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08); border-color: #cbd5e1; }
+.nav-cta { border-radius: 999px; font-weight: 600; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.24); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.34); }
 </style>
 </head>
 <body>
@@ -1079,7 +1090,7 @@ font-family: inherit; transition: color 0.15s;
             <a href="https://quickgenai.in/categories/ai-news-risks-and-industry-updates">AI News, Risks &amp; Industry Updates</a>
           </div>
         </div>
-        <a class="nav-cta" href="https://quickgenai.in/ai-tools/imgpro">Image Generation</a>
+        <a class="nav-cta" href="https://quickgenai.in/ai-tools/code-debugger">Try Code Debugger</a>
       </nav>
 
       <!-- Hamburger -->

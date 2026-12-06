@@ -561,6 +561,13 @@
     @media (max-width: 480px) {
       .category-label h1 { font-size: 1.5rem; }
     }
+/* === /blog Index Polish === */
+.blog-filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.blog-filter-pill { display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.2s ease; }
+.blog-filter-pill:hover, .blog-filter-pill.active { background: #2563eb; color: #fff; border-color: #2563eb; box-shadow: 0 4px 12px rgba(37,99,235,0.22); }
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+.blog-card { border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.blog-card:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(15,23,42,0.08); border-color: #cbd5e1; }
   </style>
   <!-- Fonts (Poppins/Inter body text + Playfair Display for the text-based logo monogram) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -656,6 +663,13 @@ crossorigin="anonymous"></script>
     <!-- BLOG GRID -->
     <main>
       <div class="section-title">Latest Articles</div>
+      <div class="blog-filter-bar" aria-label="Blog categories">
+        <a class="blog-filter-pill active" href="https://quickgenai.in/blog">All 18 Guides</a>
+        <a class="blog-filter-pill" href="https://quickgenai.in/categories/ai-learning-basics-and-education">Learning &amp; Education</a>
+        <a class="blog-filter-pill" href="https://quickgenai.in/categories/ai-tools-productivity-and-business-use">Tools &amp; Productivity</a>
+        <a class="blog-filter-pill" href="https://quickgenai.in/categories/future-ai-trends-and-advanced-concepts">Future AI Trends</a>
+        <a class="blog-filter-pill" href="https://quickgenai.in/categories/ai-news-risks-and-industry-updates">AI Security &amp; Risks</a>
+      </div>
       <div class="blog-grid">
         <article class="blog-card">
           <div class="blog-card-img"><img src="https://quickgenai.in/images/og-how-to-debug-python-errors-step-by-step.jpg" alt="How to Debug Python Errors Step by Step: A Practical Student Guide" loading="lazy" /></div>
