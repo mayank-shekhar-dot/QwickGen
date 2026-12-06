@@ -338,6 +338,24 @@ article td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; color: #33415
 .outbound-box { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 16px 20px; margin: 24px 0; }
 .outbound-box h3 { margin: 0 0 8px; font-size: 16px; color: #0f766e; }
 @media (max-width: 640px) { article { padding: 20px 16px; border-radius: 12px; } }
+
+/* === Clean Category & Blog Index Redesign (Slate + Indigo + Emerald) === */
+body { background: #f8fafc !important; color: #0f172a !important; -webkit-font-smoothing: antialiased; }
+header { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(255,255,255,0.95) !important; border-bottom: 1px solid #e2e8f0 !important; }
+.category-label { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0f766e 100%) !important; color: #ffffff !important; border-radius: 18px; padding: 36px 28px !important; margin: 18px auto 24px !important; max-width: 1200px; box-shadow: 0 14px 34px rgba(15,23,42,0.12); }
+.category-label h1 { color: #ffffff !important; margin-bottom: 8px; letter-spacing: -0.02em; }
+.category-label p { color: #cbd5e1 !important; margin: 0; font-size: 16px; }
+section.hero { background: transparent !important; color: #0f172a !important; padding-top: 0 !important; }
+.hero-card { background: #ffffff !important; color: #0f172a !important; border: 1px solid #e2e8f0 !important; border-radius: 18px !important; box-shadow: 0 12px 30px rgba(15,23,42,0.06) !important; overflow: hidden; }
+.hero-card h2, .hero-card .hero-content h2 { color: #0f172a !important; }
+.hero-card p, .hero-card .hero-meta { color: #475569 !important; }
+.hero-card .btn-primary { background: linear-gradient(135deg, #4338ca, #0d9488) !important; color: #ffffff !important; border-radius: 10px !important; }
+.blog-card { background: #ffffff !important; border: 1px solid #e2e8f0 !important; border-radius: 16px !important; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.blog-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(15,23,42,0.08) !important; border-color: #818cf8 !important; }
+.blog-card-category { color: #0d9488 !important; font-weight: 700 !important; }
+.read-more { color: #4338ca !important; font-weight: 600 !important; }
+footer, #footer { background: #0b1120 !important; color: #cbd5e1 !important; }
+footer a:hover, #footer a:hover { color: #5eead4 !important; }
 </style>
   <!-- Fonts (Poppins/Inter body text + Playfair Display for the text-based logo monogram) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -359,7 +377,7 @@ crossorigin="anonymous"></script>
 
   <header>
     <div class="header-inner">
-      <a href="#" class="logo">
+      <a href="https://quickgenai.in/" class="logo">
         <span class="logo-icon"><svg viewBox="0 0 100 100" role="img" aria-label="QuickGenAI logo">
               <text x="8" y="74" font-family="'Playfair Display',Georgia,serif" font-style="italic" font-weight="700" font-size="76" fill="white">G</text>
               <line x1="47" y1="26" x2="47" y2="58" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
@@ -388,14 +406,14 @@ crossorigin="anonymous"></script>
       </button>
     </div>
     <div class="mobile-menu" id="mobileMenu">
+      <a href="https://quickgenai.in/ai-tools">Tools</a>
+      <a href="https://quickgenai.in/about">About</a>
+      <a href="https://quickgenai.in/contact">Contact</a>
       <a href="https://quickgenai.in/blog">Blogs</a>
             <a href="https://quickgenai.in/categories/ai-learning-basics-and-education">AI Learning, Basics & Education</a>
             <a href="https://quickgenai.in/categories/ai-tools-productivity-and-business-use">AI Tools, Productivity & Business Use</a>
             <a href="https://quickgenai.in/categories/future-ai-trends-and-advanced-concepts">Future AI, Trends & Advanced Concepts</a>
             <a href="https://quickgenai.in/categories/ai-news-risks-and-industry-updates">AI News, Risks & Industry Updates</a>
-      <a href="https://quickgenai.in/ai-tools">Tools</a>
-      <a href="https://quickgenai.in/about">About</a>
-      <a href="https://quickgenai.in/contact">Contact</a>
       <a href="https://quickgenai.in">Home</a>
     </div>
   </header>
