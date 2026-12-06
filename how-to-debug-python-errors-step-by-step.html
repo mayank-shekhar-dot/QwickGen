@@ -981,6 +981,26 @@ article th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
 .related-post-card { border: 1px solid #e2e8f0; border-radius: 12px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .related-post-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(15,23,42,0.08); border-color: #93c5fd; }
 @media (max-width: 640px) { article { padding: 20px 16px; border-radius: 12px; } }
+
+/* === Fresh Editorial Theme: Deep Slate + Royal Indigo + Emerald Accents === */
+:root { --accent-primary: #2563eb; --accent-emerald: #0d9488; --ink: #0f172a; --muted-ink: #475569; }
+body { -webkit-font-smoothing: antialiased; background: #f8fafc; color: var(--ink); }
+header { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(255,255,255,0.95); border-bottom: 1px solid #e2e8f0; }
+.hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%) !important; color: #fff; }
+.hero-tag { background: rgba(20,184,166,0.2); border: 1px solid rgba(94,234,212,0.45); color: #ccfbf1; font-weight: 600; }
+article { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 36px; box-shadow: 0 10px 30px rgba(15,23,42,0.05); }
+article h2 { color: #0f172a; border-left: 4px solid #0d9488; padding-left: 12px; margin-top: 30px; }
+article a { color: #2563eb; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+article a:hover { color: #0d9488; }
+article pre { background: #0f172a !important; color: #e2e8f0 !important; border: 1px solid #1e293b; border-radius: 12px; padding: 16px 18px; }
+article code { background: #f1f5f9; color: #0f172a; padding: 2px 6px; border-radius: 5px; font-size: 0.92em; }
+article pre code { background: transparent; color: inherit; padding: 0; }
+article table { width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; margin: 18px 0; }
+article th { background: #eff6ff; color: #0f172a; font-weight: 700; padding: 12px 14px; border-bottom: 2px solid #bfdbfe; text-align: left; }
+article td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; color: #334155; }
+.outbound-box { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 16px 20px; margin: 24px 0; }
+.outbound-box h3 { margin: 0 0 8px; font-size: 16px; color: #0f766e; }
+@media (max-width: 640px) { article { padding: 20px 16px; border-radius: 12px; } }
 </style>
   <!-- Fonts (Inter/Lora were referenced in CSS but never actually loaded; Playfair Display powers the logo monogram) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1292,7 +1312,7 @@ shareUrl,
     <!-- AUTHOR SECTION -->
 <section class="author-section">
 
-    <img src="https://quickgenai.in/aut.jpg" alt="Author Image" class="author-img">
+    <img src="https://quickgenai.in/aut.jpg" alt="Mayank Shekhar, Author at QuickGenAI" class="author-img">
 
     <p>Writer</p>
     <h2>Mayank</h2>
