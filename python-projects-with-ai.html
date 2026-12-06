@@ -970,7 +970,21 @@
   background-repeat: no-repeat;
 }
 
-  </style>
+  
+/* === Modern Editorial UI/UX & Color Polish === */
+body { -webkit-font-smoothing: antialiased; background: #f8fafc; color: #0f172a; }
+header { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(255,255,255,0.94); border-bottom: 1px solid #e2e8f0; }
+.hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%) !important; color: #fff; }
+.hero-tag { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); color: #e0f2fe; }
+article { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; box-shadow: 0 8px 28px rgba(15,23,42,0.04); }
+article h2 { color: #0f172a; letter-spacing: -0.015em; margin-top: 28px; }
+article table { width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+article th, article td { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+article th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+.related-post-card { border: 1px solid #e2e8f0; border-radius: 12px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.related-post-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(15,23,42,0.08); border-color: #93c5fd; }
+@media (max-width: 640px) { article { padding: 20px 16px; border-radius: 12px; } }
+</style>
   <!-- Fonts (Inter/Lora were referenced in CSS but never actually loaded; Playfair Display powers the logo monogram) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
