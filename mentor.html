@@ -23,6 +23,20 @@ button{border:0;border-radius:12px;padding:0 22px;background:#171717;color:#fff;
 button:disabled{opacity:.5}.clear{margin-top:10px;background:transparent;color:#6b7280;padding:6px 0}
 .status{min-height:20px;margin-top:7px;color:#6b7280;font-size:13px}
 @media(max-width:650px){.welcome h1{font-size:26px}.composer{flex-direction:column}button{min-height:48px}.bubble{max-width:90%}}
+
+/* === Responsive Alignment & Zero Horizontal Overflow === */
+html, body { overflow-x: hidden; max-width: 100%; }
+img, svg, video { max-width: 100%; height: auto; }
+.desktop-nav, header nav, .nav-links { align-items: center; flex-wrap: nowrap; }
+.desktop-nav .nav-link, header nav .nav-btn, header nav a, .nav-links a { white-space: nowrap; }
+article pre, article table, .table-wrap { max-width: 100%; overflow-x: auto; display: block; }
+article table { display: table; width: 100%; }
+@media (max-width: 768px) {
+  .header-inner, .nav-shell { padding-left: 16px !important; padding-right: 16px !important; }
+  .hero-buttons, .button-row { flex-direction: column; align-items: stretch; }
+  .hero-stats, .about-stats { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) !important; }
+  .blog-grid, .related-posts-grid, .related-grid { grid-template-columns: 1fr !important; }
+}
 </style>
 <meta name="robots" content="noindex, nofollow">
 </head>

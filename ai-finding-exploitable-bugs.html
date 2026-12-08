@@ -1003,6 +1003,20 @@ article td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; color: #33415
 .outbound-box { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 16px 20px; margin: 24px 0; }
 .outbound-box h3 { margin: 0 0 8px; font-size: 16px; color: #0f766e; }
 @media (max-width: 640px) { article { padding: 20px 16px; border-radius: 12px; } }
+
+/* === Responsive Alignment & Zero Horizontal Overflow === */
+html, body { overflow-x: hidden; max-width: 100%; }
+img, svg, video { max-width: 100%; height: auto; }
+.desktop-nav, header nav, .nav-links { align-items: center; flex-wrap: nowrap; }
+.desktop-nav .nav-link, header nav .nav-btn, header nav a, .nav-links a { white-space: nowrap; }
+article pre, article table, .table-wrap { max-width: 100%; overflow-x: auto; display: block; }
+article table { display: table; width: 100%; }
+@media (max-width: 768px) {
+  .header-inner, .nav-shell { padding-left: 16px !important; padding-right: 16px !important; }
+  .hero-buttons, .button-row { flex-direction: column; align-items: stretch; }
+  .hero-stats, .about-stats { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) !important; }
+  .blog-grid, .related-posts-grid, .related-grid { grid-template-columns: 1fr !important; }
+}
 </style>
   <!-- Fonts (Inter/Lora were referenced in CSS but never actually loaded; Playfair Display powers the logo monogram) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

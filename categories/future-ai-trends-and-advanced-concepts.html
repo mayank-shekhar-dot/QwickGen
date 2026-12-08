@@ -363,6 +363,20 @@ section.hero { background: transparent !important; color: #0f172a !important; pa
 .read-more { color: #4338ca !important; font-weight: 600 !important; }
 footer, #footer { background: #0b1120 !important; color: #cbd5e1 !important; }
 footer a:hover, #footer a:hover { color: #5eead4 !important; }
+
+/* === Responsive Alignment & Zero Horizontal Overflow === */
+html, body { overflow-x: hidden; max-width: 100%; }
+img, svg, video { max-width: 100%; height: auto; }
+.desktop-nav, header nav, .nav-links { align-items: center; flex-wrap: nowrap; }
+.desktop-nav .nav-link, header nav .nav-btn, header nav a, .nav-links a { white-space: nowrap; }
+article pre, article table, .table-wrap { max-width: 100%; overflow-x: auto; display: block; }
+article table { display: table; width: 100%; }
+@media (max-width: 768px) {
+  .header-inner, .nav-shell { padding-left: 16px !important; padding-right: 16px !important; }
+  .hero-buttons, .button-row { flex-direction: column; align-items: stretch; }
+  .hero-stats, .about-stats { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) !important; }
+  .blog-grid, .related-posts-grid, .related-grid { grid-template-columns: 1fr !important; }
+}
 </style>
   <!-- Fonts (Poppins/Inter body text + Playfair Display for the text-based logo monogram) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
