@@ -651,6 +651,27 @@ article table { display: table; width: 100%; }
 @media (max-width: 600px) {
   .blog-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
 }
+
+/* === Spacious 2-Col Desktop / 1-Col Mobile Card Layout === */
+.main-layout { max-width: 1240px !important; grid-template-columns: minmax(0, 1fr) 300px !important; gap: 32px !important; }
+.blog-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px !important; }
+.blog-card { padding: 0 !important; border-radius: 16px !important; overflow: hidden !important; background: #ffffff !important; border: 1px solid #e2e8f0 !important; display: flex !important; flex-direction: column !important; position: relative !important; cursor: pointer; }
+.blog-card-img { width: 100% !important; margin: 0 !important; padding: 0 !important; aspect-ratio: 16 / 9 !important; overflow: hidden !important; border-radius: 0 !important; background: #0f172a; }
+.blog-card-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 0 !important; display: block !important; }
+.blog-card-body { padding: 20px 22px 22px !important; display: flex !important; flex-direction: column !important; flex: 1 !important; }
+.blog-card-category { font-size: 12px !important; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px !important; }
+.blog-card-body h3 { font-size: 18px !important; line-height: 1.38 !important; margin: 0 0 10px !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.blog-card-body p { font-size: 14.5px !important; line-height: 1.6 !important; margin: 0 0 16px !important; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.blog-card a.read-more { font-size: 14px !important; font-weight: 600 !important; white-space: nowrap; }
+@media (max-width: 1024px) {
+  .main-layout { grid-template-columns: 1fr !important; }
+  .sidebar { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important; gap: 20px !important; }
+}
+@media (max-width: 640px) {
+  .blog-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
+  .sidebar { grid-template-columns: 1fr !important; }
+  .blog-card-body { padding: 16px 18px 18px !important; }
+}
 </style>
   <!-- Fonts (Poppins/Inter body text + Playfair Display for the text-based logo monogram) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -754,7 +775,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI in Education</div>
             <h3>The Role of AI in Education: Helping Students Learn Smarter</h3>
             <p>Exploring how artificial intelligence is transforming education and helping students learn smarter, faster, and more effectively.</p>
-            <a href="https://quickgenai.in/ai-in-education-smarter-learning" class="read-more">Read article: The Role of AI in Education: Helping Students Learn Smarter →</a>
+            <a href="https://quickgenai.in/ai-in-education-smarter-learning" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -764,7 +785,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Coding Projects for Beginners</div>
             <h3>Top 5 Python Projects You Can Build with AI Assistance</h3>
             <p>Discover top beginner-friendly Python projects you can create using AI assistance to speed up learning.</p>
-            <a href="https://quickgenai.in/python-projects-with-ai" class="read-more">Read article: Top 5 Python Projects You Can Build with AI Assistance →</a>
+            <a href="https://quickgenai.in/python-projects-with-ai" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -774,7 +795,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Python &amp; Debugging</div>
             <h3>How to Debug Python Errors Step by Step: A Practical Student Guide</h3>
             <p>Learn a practical 5-step method to read Python tracebacks and fix SyntaxError, TypeError, and KeyError bugs faster.</p>
-            <a href="https://quickgenai.in/how-to-debug-python-errors-step-by-step" class="read-more">Read article: How to Debug Python Errors Step by Step →</a>
+            <a href="https://quickgenai.in/how-to-debug-python-errors-step-by-step" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -784,7 +805,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Study &amp; Exam Prep</div>
             <h3>Prompt Engineering for Students: How to Study Faster Without Copying Answers</h3>
             <p>Practical AI prompt templates for active recall, Feynman explanations, and 30-minute exam revision blocks.</p>
-            <a href="https://quickgenai.in/student-prompt-engineering-guide-for-exams" class="read-more">Read article: Prompt Engineering for Students →</a>
+            <a href="https://quickgenai.in/student-prompt-engineering-guide-for-exams" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -794,7 +815,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Databases &amp; SQL</div>
             <h3>How to Write Clean SQL Queries for Beginners: Joins, Filters, and Performance</h3>
             <p>Learn how to write readable, bug-free SQL queries using SELECT, WHERE, JOIN, GROUP BY, and indexing basics.</p>
-            <a href="https://quickgenai.in/how-to-write-clean-sql-queries-for-beginners" class="read-more">Read article: How to Write Clean SQL Queries for Beginners →</a>
+            <a href="https://quickgenai.in/how-to-write-clean-sql-queries-for-beginners" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -804,7 +825,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Developer Workflow</div>
             <h3>Git and GitHub Workflow for Students: Branches, Commits, and Pull Requests</h3>
             <p>A clear, beginner-friendly Git and GitHub workflow covering feature branches, clean commits, and merge conflicts.</p>
-            <a href="https://quickgenai.in/git-and-github-workflow-for-students" class="read-more">Read article: Git and GitHub Workflow for Students →</a>
+            <a href="https://quickgenai.in/git-and-github-workflow-for-students" class="read-more">Read article &rarr;</a>
           </div>
         </article>
         <article class="blog-card">

@@ -401,6 +401,27 @@ article table { display: table; width: 100%; }
 @media (max-width: 600px) {
   .blog-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
 }
+
+/* === Spacious 2-Col Desktop / 1-Col Mobile Card Layout === */
+.main-layout { max-width: 1240px !important; grid-template-columns: minmax(0, 1fr) 300px !important; gap: 32px !important; }
+.blog-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px !important; }
+.blog-card { padding: 0 !important; border-radius: 16px !important; overflow: hidden !important; background: #ffffff !important; border: 1px solid #e2e8f0 !important; display: flex !important; flex-direction: column !important; position: relative !important; cursor: pointer; }
+.blog-card-img { width: 100% !important; margin: 0 !important; padding: 0 !important; aspect-ratio: 16 / 9 !important; overflow: hidden !important; border-radius: 0 !important; background: #0f172a; }
+.blog-card-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 0 !important; display: block !important; }
+.blog-card-body { padding: 20px 22px 22px !important; display: flex !important; flex-direction: column !important; flex: 1 !important; }
+.blog-card-category { font-size: 12px !important; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px !important; }
+.blog-card-body h3 { font-size: 18px !important; line-height: 1.38 !important; margin: 0 0 10px !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.blog-card-body p { font-size: 14.5px !important; line-height: 1.6 !important; margin: 0 0 16px !important; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.blog-card a.read-more { font-size: 14px !important; font-weight: 600 !important; white-space: nowrap; }
+@media (max-width: 1024px) {
+  .main-layout { grid-template-columns: 1fr !important; }
+  .sidebar { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important; gap: 20px !important; }
+}
+@media (max-width: 640px) {
+  .blog-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
+  .sidebar { grid-template-columns: 1fr !important; }
+  .blog-card-body { padding: 16px 18px 18px !important; }
+}
 </style>
   <!-- Fonts (Poppins/Inter body text + Playfair Display for the text-based logo monogram) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -499,7 +520,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Future AI</div>
             <h3>How AI is Changing the Future of Content Creation</h3>
             <p>From generating ideas to automating distribution — explore the AI tools reshaping the content industry.</p>
-            <a href="https://quickgenai.in/future-of-ai-content-creation" class="read-more">Read article: How AI is Changing the Future of Content Creation →</a>
+            <a href="https://quickgenai.in/future-of-ai-content-creation" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -509,7 +530,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI Agents</div>
             <h3>AI Micro-Agents: The Next Frontier in Automation</h3>
             <p>Small, specialized AI agents are handling specific tasks more efficiently than general-purpose AI.</p>
-            <a href="https://quickgenai.in/ai-micro-agents" class="read-more">Read article: AI Micro-Agents: The Next Frontier in Automation →</a>
+            <a href="https://quickgenai.in/ai-micro-agents" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -519,7 +540,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Advanced AI</div>
             <h3>AI Shadow Mode: Learning Without Acting</h3>
             <p>Discover how AI systems can train by observing human actions without interfering.</p>
-            <a href="https://quickgenai.in/ai-shadow-mode" class="read-more">Read article: AI Shadow Mode: Learning Without Acting →</a>
+            <a href="https://quickgenai.in/ai-shadow-mode" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -529,7 +550,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Innovation</div>
             <h3>AI Digital Twin Assistant: Your Virtual Duplicate</h3>
             <p>How AI is creating digital replicas that can attend meetings and make decisions on your behalf.</p>
-            <a href="https://quickgenai.in/ai-digital-twin-assistant" class="read-more">Read article: AI Digital Twin Assistant: Your Virtual Duplicate →</a>
+            <a href="https://quickgenai.in/ai-digital-twin-assistant" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -539,7 +560,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Education</div>
             <h3>AI-Driven Micro Learning: Bite-Sized Knowledge</h3>
             <p>Short, focused AI lessons are replacing long courses for busy professionals.</p>
-            <a href="https://quickgenai.in/ai-driven-micro-learning" class="read-more">Read article: AI-Driven Micro Learning: Bite-Sized Knowledge →</a>
+            <a href="https://quickgenai.in/ai-driven-micro-learning" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -549,7 +570,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Personalization</div>
             <h3>AI Memory Personalization: Smarter Every Day</h3>
             <p>AI systems that remember your preferences and adapt to deliver better experiences over time.</p>
-            <a href="https://quickgenai.in/ai-memory-personalization" class="read-more">Read article: AI Memory Personalization: Smarter Every Day →</a>
+            <a href="https://quickgenai.in/ai-memory-personalization" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -559,7 +580,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Research</div>
             <h3>Why Big Tech Is Secretly Scared of the AI They're Building</h3>
             <p>Behind the excitement lies growing concern. Discover why leading tech companies are becoming cautious about advanced AI systems.</p>
-            <a href="https://quickgenai.in/why-big-tech-secretly-scared-of-ai-they-are-building" class="read-more">Read article: Why Big Tech Is Secretly Scared of the AI They're Building →</a>
+            <a href="https://quickgenai.in/why-big-tech-secretly-scared-of-ai-they-are-building" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -569,7 +590,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Strategy</div>
             <h3>Adopting Agentic AI in 2026: A Practical Guide</h3>
             <p>Steps for businesses to integrate autonomous AI agents into their operations.</p>
-            <a href="https://quickgenai.in/adopting-agentic-ai-2026" class="read-more">Read article: Adopting Agentic AI in 2026: A Practical Guide →</a>
+            <a href="https://quickgenai.in/adopting-agentic-ai-2026" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -579,7 +600,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Future AI Trends</div>
             <h3>Open-Source AI Models vs. Cloud APIs in 2026: Which Should You Choose?</h3>
             <p>Compare open-weight local AI models and managed cloud APIs on cost, privacy, latency, and hardware requirements.</p>
-            <a href="https://quickgenai.in/open-source-ai-models-vs-cloud-apis-2026" class="read-more">Read article: Open-Source AI Models vs. Cloud APIs in 2026 →</a>
+            <a href="https://quickgenai.in/open-source-ai-models-vs-cloud-apis-2026" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 

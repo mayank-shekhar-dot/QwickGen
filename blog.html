@@ -658,6 +658,27 @@ article table { display: table; width: 100%; }
 @media (max-width: 600px) {
   .blog-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
 }
+
+/* === Spacious 2-Col Desktop / 1-Col Mobile Card Layout === */
+.main-layout { max-width: 1240px !important; grid-template-columns: minmax(0, 1fr) 300px !important; gap: 32px !important; }
+.blog-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px !important; }
+.blog-card { padding: 0 !important; border-radius: 16px !important; overflow: hidden !important; background: #ffffff !important; border: 1px solid #e2e8f0 !important; display: flex !important; flex-direction: column !important; position: relative !important; cursor: pointer; }
+.blog-card-img { width: 100% !important; margin: 0 !important; padding: 0 !important; aspect-ratio: 16 / 9 !important; overflow: hidden !important; border-radius: 0 !important; background: #0f172a; }
+.blog-card-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 0 !important; display: block !important; }
+.blog-card-body { padding: 20px 22px 22px !important; display: flex !important; flex-direction: column !important; flex: 1 !important; }
+.blog-card-category { font-size: 12px !important; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px !important; }
+.blog-card-body h3 { font-size: 18px !important; line-height: 1.38 !important; margin: 0 0 10px !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.blog-card-body p { font-size: 14.5px !important; line-height: 1.6 !important; margin: 0 0 16px !important; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.blog-card a.read-more { font-size: 14px !important; font-weight: 600 !important; white-space: nowrap; }
+@media (max-width: 1024px) {
+  .main-layout { grid-template-columns: 1fr !important; }
+  .sidebar { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important; gap: 20px !important; }
+}
+@media (max-width: 640px) {
+  .blog-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
+  .sidebar { grid-template-columns: 1fr !important; }
+  .blog-card-body { padding: 16px 18px 18px !important; }
+}
 </style>
   <!-- Fonts (Poppins/Inter body text + Playfair Display for the text-based logo monogram) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

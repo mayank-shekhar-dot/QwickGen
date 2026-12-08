@@ -366,6 +366,27 @@ article table { display: table; width: 100%; }
 @media (max-width: 600px) {
   .blog-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
 }
+
+/* === Spacious 2-Col Desktop / 1-Col Mobile Card Layout === */
+.main-layout { max-width: 1240px !important; grid-template-columns: minmax(0, 1fr) 300px !important; gap: 32px !important; }
+.blog-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px !important; }
+.blog-card { padding: 0 !important; border-radius: 16px !important; overflow: hidden !important; background: #ffffff !important; border: 1px solid #e2e8f0 !important; display: flex !important; flex-direction: column !important; position: relative !important; cursor: pointer; }
+.blog-card-img { width: 100% !important; margin: 0 !important; padding: 0 !important; aspect-ratio: 16 / 9 !important; overflow: hidden !important; border-radius: 0 !important; background: #0f172a; }
+.blog-card-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 0 !important; display: block !important; }
+.blog-card-body { padding: 20px 22px 22px !important; display: flex !important; flex-direction: column !important; flex: 1 !important; }
+.blog-card-category { font-size: 12px !important; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px !important; }
+.blog-card-body h3 { font-size: 18px !important; line-height: 1.38 !important; margin: 0 0 10px !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.blog-card-body p { font-size: 14.5px !important; line-height: 1.6 !important; margin: 0 0 16px !important; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.blog-card a.read-more { font-size: 14px !important; font-weight: 600 !important; white-space: nowrap; }
+@media (max-width: 1024px) {
+  .main-layout { grid-template-columns: 1fr !important; }
+  .sidebar { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important; gap: 20px !important; }
+}
+@media (max-width: 640px) {
+  .blog-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
+  .sidebar { grid-template-columns: 1fr !important; }
+  .blog-card-body { padding: 16px 18px 18px !important; }
+}
 </style>
   <!-- Fonts (Poppins/Inter body text + Playfair Display for the text-based logo monogram) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -464,7 +485,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI Safety & Risks</div>
             <h3>I Tried Learning a New Skill Using Only AI for 30 Days — Here's What Happened</h3>
             <p>Learn how AI helped me master a new skill in just 30 days, including the wins, failures, and surprising lessons along the way.</p>
-            <a href="https://quickgenai.in/learning-new-skill-with-ai-30-days" class="read-more">Read article: I Tried Learning a New Skill Using Only AI for 30 Days — Here's What Happened →</a>
+            <a href="https://quickgenai.in/learning-new-skill-with-ai-30-days" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -474,7 +495,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI Tools & Features</div>
             <h3>ChatGPT Images 2.0</h3>
             <p>Explore ChatGPT Images 2.0 and how it enhances image generation with better quality, creativity, and control.</p>
-            <a href="https://quickgenai.in/chatgpt-images-2-update" class="read-more">Read article: ChatGPT Images 2.0 →</a>
+            <a href="https://quickgenai.in/chatgpt-images-2-update" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -484,7 +505,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI & Tech Industry News</div>
             <h3>Microsoft layoffs</h3>
             <p>Understanding Microsoft layoffs in 2026 and how AI-driven changes are reshaping the tech workforce.</p>
-            <a href="https://quickgenai.in/microsoft-layoffs-ai-impact" class="read-more">Read article: Microsoft layoffs →</a>
+            <a href="https://quickgenai.in/microsoft-layoffs-ai-impact" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -494,7 +515,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Future of Work with AI</div>
             <h3>OpenAI agentic AI workspace</h3>
             <p>A look at OpenAI’s agentic AI workspace and how it is transforming productivity through autonomous AI systems.</p>
-            <a href="https://quickgenai.in/openai-agentic-ai-workspace" class="read-more">Read article: OpenAI agentic AI workspace →</a>
+            <a href="https://quickgenai.in/openai-agentic-ai-workspace" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -504,7 +525,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI Updates & Innovations</div>
             <h3>Google TPU & Gemini updates</h3>
             <p>Discover how Google’s TPU and Gemini innovations are driving faster, smarter, and more efficient AI.</p>
-            <a href="https://quickgenai.in/google-tpu-gemini-updates" class="read-more">Read article: Google TPU &amp; Gemini updates →</a>
+            <a href="https://quickgenai.in/google-tpu-gemini-updates" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -514,7 +535,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI Safety & Cybersecurity</div>
             <h3>AI finding exploitable bugs</h3>
             <p>Understanding how AI can find exploitable bugs and the growing need for responsible use in cybersecurity.</p>
-            <a href="https://quickgenai.in/ai-finding-exploitable-bugs" class="read-more">Read article: AI finding exploitable bugs →</a>
+            <a href="https://quickgenai.in/ai-finding-exploitable-bugs" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -524,7 +545,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI Impact on Jobs</div>
             <h3>Meta layoffs</h3>
             <p>Analyzing Meta layoffs and the company’s evolving focus on AI and efficiency.</p>
-            <a href="https://quickgenai.in/meta-layoffs-ai-restructuring" class="read-more">Read article: Meta layoffs →</a>
+            <a href="https://quickgenai.in/meta-layoffs-ai-restructuring" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -534,7 +555,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI & Tech Industry Trends</div>
             <h3>What Happens When AI Becomes Smarter Than Us? The Timeline Nobody Talks About</h3>
             <p>Explained What Happens When AI Becomes Smarter Than Us?</p>
-            <a href="https://quickgenai.in/what-happens-when-ai-becomes-smarter-than-humans-timeline" class="read-more">Read article: What Happens When AI Becomes Smarter Than Us? The Timeline Nobody Talks About →</a>
+            <a href="https://quickgenai.in/what-happens-when-ai-becomes-smarter-than-humans-timeline" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -544,7 +565,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">Enterprise AI</div>
             <h3>Oracle AI debt issue</h3>
             <p>Exploring Oracle’s AI debt issue and the financial and technical challenges behind large-scale AI deployment.</p>
-            <a href="https://quickgenai.in/oracle-ai-debt-issue" class="read-more">Read article: Oracle AI debt issue →</a>
+            <a href="https://quickgenai.in/oracle-ai-debt-issue" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -554,7 +575,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI Impact on Jobs</div>
             <h3>Microsoft workforce changes</h3>
             <p>How Microsoft’s workforce changes reflect the growing influence of AI on jobs and workplace transformation.</p>
-            <a href="https://quickgenai.in/microsoft-workforce-changes-ai" class="read-more">Read article: Microsoft workforce changes →</a>
+            <a href="https://quickgenai.in/microsoft-workforce-changes-ai" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -564,7 +585,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI & Digital Safety</div>
             <h3>Financial scams targeting seniors</h3>
             <p>A guide to financial scams affecting seniors and practical ways to stay safe from fraud and deception.</p>
-            <a href="https://quickgenai.in/ai-financial-scams-targeting-seniors" class="read-more">Read article: Financial scams targeting seniors →</a>
+            <a href="https://quickgenai.in/ai-financial-scams-targeting-seniors" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -574,7 +595,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI Competition & Innovation</div>
             <h3>China DeepSeek AI launch</h3>
             <p>Exploring China’s DeepSeek AI launch and what it means for innovation and competition in the AI industry.</p>
-            <a href="https://quickgenai.in/deepseek-ai-launch" class="read-more">Read article: China DeepSeek AI launch →</a>
+            <a href="https://quickgenai.in/deepseek-ai-launch" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -584,7 +605,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI & Platform Updates</div>
             <h3>Meta account system overhaul</h3>
             <p>Understanding Meta’s account system overhaul and how it aims to improve security, integration, and user experience.</p>
-            <a href="https://quickgenai.in/meta-account-system-overhaul" class="read-more">Read article: Meta account system overhaul →</a>
+            <a href="https://quickgenai.in/meta-account-system-overhaul" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -594,7 +615,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI Models & Innovations</div>
             <h3>Jobs That Will Survive AI and the Ones That Will Not An Honest 2025 Breakdown</h3>
             <p>Explore which careers are most at risk from AI and which skills will remain valuable in the years ahead.</p>
-            <a href="https://quickgenai.in/jobs-that-will-survive-ai-2025-breakdown" class="read-more">Read article: Jobs That Will Survive AI and the Ones That Will Not An Honest 2025 Breakdown →</a>
+            <a href="https://quickgenai.in/jobs-that-will-survive-ai-2025-breakdown" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
@@ -604,7 +625,7 @@ crossorigin="anonymous"></script>
             <div class="blog-card-category">AI Security &amp; Risks</div>
             <h3>How to Audit AI-Generated Code for Security Bugs Before Deploying</h3>
             <p>Prevent hardcoded secrets, SQL injection, and XSS vulnerabilities in AI-assisted projects with a 5-point checklist.</p>
-            <a href="https://quickgenai.in/how-to-check-ai-generated-code-for-security-bugs" class="read-more">Read article: How to Audit AI-Generated Code for Security Bugs →</a>
+            <a href="https://quickgenai.in/how-to-check-ai-generated-code-for-security-bugs" class="read-more">Read article &rarr;</a>
           </div>
         </article>
 
