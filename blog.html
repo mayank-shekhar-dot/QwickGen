@@ -634,6 +634,30 @@ article table { display: table; width: 100%; }
   .hero-stats, .about-stats { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) !important; }
   .blog-grid, .related-posts-grid, .related-grid { grid-template-columns: 1fr !important; }
 }
+
+/* === Full-Card Clickable + Responsive Category & Blog Grid === */
+.main-layout { max-width: 1200px; margin: 36px auto 64px !important; padding: 0 20px !important; gap: 28px !important; }
+.blog-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important; gap: 22px !important; }
+.blog-card { position: relative !important; cursor: pointer; display: flex !important; flex-direction: column !important; height: 100%; overflow: hidden; }
+.blog-card-img { aspect-ratio: 16 / 9 !important; overflow: hidden; background: #0f172a; }
+.blog-card-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block; transition: transform 0.35s ease; }
+.blog-card:hover .blog-card-img img { transform: scale(1.05); }
+.blog-card-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px !important; }
+.blog-card-body h3 { font-size: 17px !important; line-height: 1.4 !important; margin: 6px 0 10px !important; color: #0f172a !important; }
+.blog-card:hover .blog-card-body h3 { color: #4338ca !important; }
+.blog-card-body p { font-size: 14px !important; line-height: 1.6 !important; color: #475569 !important; margin-bottom: 14px !important; flex: 1; }
+.blog-card a.read-more { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.blog-card a.read-more::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.hero-card { position: relative !important; cursor: pointer; }
+.hero-card a.btn-primary::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+@media (max-width: 960px) {
+  .main-layout { grid-template-columns: 1fr !important; margin: 24px auto 48px !important; }
+  .hero-card { grid-template-columns: 1fr !important; }
+  .category-label { margin: 14px 16px 20px !important; padding: 26px 20px !important; border-radius: 14px !important; }
+}
+@media (max-width: 600px) {
+  .blog-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
+}
 </style>
   <!-- Fonts (Poppins/Inter body text + Playfair Display for the text-based logo monogram) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
