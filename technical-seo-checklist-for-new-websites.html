@@ -1127,51 +1127,70 @@ crossorigin="anonymous"></script>
 <h2>5. Core Web Vitals, Mobile UX, and Trust Pages</h2>
 <p>Fast, responsive pages keep bounce rates low. Compress large images, avoid layout shifts by reserving image dimensions, test your site on a 375px mobile screen, and maintain transparent <strong>About</strong>, <strong>Contact</strong>, <strong>Privacy Policy</strong>, and <strong>Terms</strong> pages linked in your footer.</p>
 
+<h2>Production <code>robots.txt</code> and XML Sitemap Examples</h2>
+<p>Many new launches accidentally block CSS, JavaScript, or entire staging directories when copying a generic <code>robots.txt</code> from a forum post. Googlebot needs to fetch your stylesheets and scripts to render the page accurately on mobile devices. Keep your <code>robots.txt</code> short, explicit, and easy to audit in a single glance:</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;margin:16px 0 24px;"><code>User-agent: *
+Disallow: /admin/
+Disallow: /drafts/
+Disallow: /*?*utm_
+Allow: /
 
-<h2>Step-by-Step Implementation Checklist for Technical SEO Checklist for New Websites</h2>
-<p>Applying technical seo checklist for new websites consistently in real projects comes down to a repeatable workflow. Instead of memorizing isolated rules, use the reference table and practical steps below whenever you build, review, or optimize a page.</p>
-<div style="overflow-x:auto;margin:20px 0;">
-<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
-  <thead style="background:#f1f5f9;text-align:left;"><tr><th>Stage</th><th>What to Check</th><th>Why It Matters</th></tr></thead>
+Sitemap: https://example.com/sitemap.xml</code></pre>
+<p>Notice the wildcard rule blocking <code>utm_</code> query strings from crawling when you share campaign links, while still leaving your canonical pages open. Inside your <code>sitemap.xml</code>, stick strictly to clean 200-OK canonical URLs and omit <code>&lt;changefreq&gt;</code> and <code>&lt;priority&gt;</code> tags—Google has confirmed it ignores both, whereas an accurate ISO-8601 <code>&lt;lastmod&gt;</code> timestamp actually helps crawlers prioritize refreshed guides:</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;margin:16px 0 24px;"><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/technical-seo-checklist&lt;/loc&gt;
+    &lt;lastmod&gt;2026-04-12&lt;/lastmod&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;</code></pre>
+
+<h2>HTTP Status Codes and Canonicalization Reference</h2>
+<p>When migrating URLs, merging overlapping posts, or fixing trailing-slash duplicates, picking the wrong HTTP status code or canonical directive creates index bloat. Use this reference table during pre-launch QA and Search Console audits:</p>
+<table style="width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:15px;">
+  <thead>
+    <tr style="background:#f8fafc;">
+      <th style="border:1px solid #e5e7eb;padding:10px 12px;text-align:left;">Scenario</th>
+      <th style="border:1px solid #e5e7eb;padding:10px 12px;text-align:left;">Correct Signal</th>
+      <th style="border:1px solid #e5e7eb;padding:10px 12px;text-align:left;">What Happens If Wrong</th>
+    </tr>
+  </thead>
   <tbody>
-  <tr><td><strong>Planning &amp; Structure</strong></td><td>Define clear inputs, goals, and edge cases before writing code or content</td><td>Prevents rework and thin/duplicate output</td></tr>
-<tr><td><strong>Verification &amp; Testing</strong></td><td>Test with empty, invalid, and mobile/slow-network conditions</td><td>Catches silent bugs before users or crawlers hit them</td></tr>
-<tr><td><strong>Maintenance &amp; SEO</strong></td><td>Keep links, metadata, and documentation updated as tools evolve</td><td>Builds long-term reliability and search trust</td></tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Permanently moved article URL</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;"><code>301 Moved Permanently</code> (or <code>308</code>)</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">A <code>302</code> leaves the old URL indexed and splits link equity.</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;"><code>/guide</code> vs <code>/guide.html</code> vs <code>/guide/</code></td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">301 redirect variants + self-referencing canonical</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Search engines report "Duplicate without user-selected canonical."</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Thank-you or internal search page</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;"><code>&lt;meta name="robots" content="noindex, follow"&gt;</code></td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Thin utility pages dilute site-wide quality signals.</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Deleted page with no replacement</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;"><code>410 Gone</code> or <code>404 Not Found</code></td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Redirecting all 404s to the homepage triggers "Soft 404" warnings.</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">HTTP vs HTTPS or <code>www</code> vs apex</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Single-hop 301 to preferred HTTPS host</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Multi-hop chains slow down crawling and waste TLS handshakes.</td>
+    </tr>
   </tbody>
 </table>
-</div>
 
-<h2>Practical Workflow: Applying This in 15 Minutes</h2>
-<p>Whether you are a student building a semester project, a solo creator growing a blog, or a developer shipping a web utility, following a structured 15-minute review habit prevents 90% of avoidable mistakes:</p>
-<ol>
-  <li>Audit your current setup first so you fix the highest-impact bottleneck rather than guessing.</li>
-  <li>Keep changes small, testable, and reversible—verify one page or module before rolling out site-wide.</li>
-  <li>Test on both desktop and mobile viewports (375px width) and check browser DevTools for console or network errors.</li>
-  <li>Document the final pattern in your project README or team checklist so future updates stay consistent.</li>
-</ol>
-<p>By combining clear structure, real-world testing, and honest documentation, your work becomes easier for both human readers and search engines to trust and recommend.</p>
-
-
-<h2>Real-World Troubleshooting &amp; Edge Cases for Technical SEO Checklist for New Websites</h2>
-<p>Reading a tutorial is easy when every input is clean and every environment matches the example. In real student projects, client websites, and production workflows, bugs almost always appear at the boundaries: empty inputs, slow mobile connections, unexpected character encoding, or mismatched versions. Knowing how to diagnose those edge cases systematically saves hours of trial-and-error.</p>
-
-<h3>1. Isolating the Root Cause Quickly</h3>
-<p>Whenever something behaves differently from what you expected, resist the urge to change three settings at once. Change one variable, test immediately, and observe the exact output in your terminal, browser DevTools, or database console. Keeping a small, reproducible test case makes it obvious whether the issue comes from your syntax, your data format, or an external service.</p>
-
-<h3>2. Designing for Mobile, Low-Bandwidth, and Accessibility</h3>
-<p>More than half of everyday readers and students open guides and web tools on mobile devices. Clean semantic headings, readable font sizes, lightweight compressed images, and keyboard-accessible controls ensure your work remains fast and usable everywhere—not just on a wide desktop monitor.</p>
-
-<h3>3. Maintaining Long-Term Quality &amp; Search Visibility</h3>
-<p>Search engines and human readers reward pages that stay accurate over time. Whenever you update a workflow, revisit your page title, meta description, internal links, and examples so nothing points to deprecated commands or outdated screenshots. Consistent internal linking between related tutorials and interactive utilities helps visitors discover the next logical step without leaving your site.</p>
-
-<h2>Complete Internal Learning Path (Related Guides &amp; Tools)</h2>
-<p>To get the most out of <strong>Technical SEO Checklist for New Websites</strong>, combine this guide with our step-by-step companion resources across QuickGenAI:</p>
+<h2>Technical SEO Pitfalls That Catch New Launches Off Guard</h2>
+<p>Even experienced developers ship subtle crawl traps on launch week. Watch for these four issues before submitting your domain to Google Search Console:</p>
 <ul>
-  <li><a href="https://quickgenai.in/blog">Browse All Curated Guides on QuickGenAI Blog</a> — explore our full library of coding, SEO, and AI literacy tutorials.</li>
-  <li><a href="https://quickgenai.in/technical-seo-checklist-for-new-websites">Technical SEO Checklist for New Websites</a> — audit canonicals, sitemaps, robots.txt, and indexation cleanly.</li>
-  <li><a href="https://quickgenai.in/how-to-debug-python-errors-step-by-step">How to Debug Python Errors Step by Step</a> — read tracebacks from bottom to top and isolate bugs fast.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-explainer">QuickGenAI Code Explainer Tool</a> — paste any unfamiliar snippet for a plain-English breakdown.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-debugger">QuickGenAI Code Debugger Tool</a> — inspect error messages and review safer fixes before committing.</li>
+  <li><strong>Combining <code>Disallow</code> and <code>noindex</code> on the same URL:</strong> If you block a page in <code>robots.txt</code>, Googlebot never fetches the HTML to read your <code>noindex</code> meta tag. As a result, a blocked URL that has external or internal links pointing to it can still appear in search results with a "No information is available for this page" snippet. Always let crawlers fetch pages you want de-indexed via <code>noindex</code>.</li>
+  <li><strong>Redirecting broken URLs to the homepage:</strong> When an old blog slug is removed, a lazy catch-all redirect to <code>/</code> confuses both visitors and search engines. Google treats mass homepage redirects as soft 404s. Either redirect to the closest relevant topic guide or serve a genuine 404/410 status with helpful navigation links.</li>
+  <li><strong>Client-side-only rendering without SSR or prerendering:</strong> If your navigation links, headings, and copy only appear after a heavy JavaScript bundle fetches an API, crawlers may index an empty shell during the first wave of crawling. Pre-render static HTML or use server-side rendering for every public marketing and blog route.</li>
+  <li><strong>Missing or broken JSON-LD structured data:</strong> Adding <code>Article</code> or <code>FAQPage</code> schema with mismatched headlines, missing <code>datePublished</code> ISO timestamps, or unescaped quotes invalidates the entire block. Run every template through Google's Rich Results Test before deploying.</li>
 </ul>
 
 <div class="faq-section">
@@ -1193,6 +1212,18 @@ crossorigin="anonymous"></script>
       <span>Does adding more keywords in meta tags improve rankings?</span><span class="faq-icon">+</span>
     </button>
     <div class="faq-answer"><p>No—modern search engines ignore the meta keywords tag. Focus on clear titles, helpful headings, original content, and clean internal linking instead.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>Why does Google Search Console say "Crawled - currently not indexed"?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>That status means Google fetched the page without technical errors but decided it did not add enough unique value yet. Strengthen the page with original examples, clearer internal links from your main navigation or hubs, and ensure it does not duplicate another URL on your site.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>Should I block URL query parameters in robots.txt or use canonical tags?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>For tracking parameters like utm_source or ref, a self-referencing canonical tag on the clean URL is usually safer because it consolidates any inbound link equity. Only add Disallow rules in robots.txt if faceted filters or session IDs are generating thousands of crawlable URLs.</p></div>
   </div>
 </div>
 

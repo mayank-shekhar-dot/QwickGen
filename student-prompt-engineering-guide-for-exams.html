@@ -1169,51 +1169,78 @@ crossorigin="anonymous"></script>
   <li><strong>Try QuickGenAI's dedicated tools:</strong> Use <a href="https://quickgenai.in/ai-tools/general-ai-chat">General AI Chat</a> for interactive Q&amp;A or the <a href="https://quickgenai.in/ai-tools/faq-generator">FAQ Generator</a> to turn your study notes into quick revision Q&amp;As.</li>
 </ul>
 
+<h2>Subject-Specific Prompt Patterns: STEM vs. Essay Exams</h2>
+<p>A prompt that works for an organic chemistry mechanism will fall flat for a macroeconomics essay. Quantitative exams reward step-by-step invariant checks and unit tracking, while written exams reward thesis defense, counterarguments, and rubric alignment.</p>
+<p>For STEM problem sets, force the model into a <strong>Socratic lock</strong> so it never prints the final equation until you commit to an intermediate step:</p>
+<pre><code>You are my Physics 201 TA. I am solving a conservation-of-momentum problem with an inelastic collision.
+Rule 1: Do NOT show the final numerical answer.
+Rule 2: Ask me to identify the system boundaries and conserved quantities first.
+Rule 3: If my setup has a sign error or missing vector component, point only to the line where it broke and ask me to fix it.</code></pre>
+<p>For essay-based midterms, paste both your timed 15-minute draft and your instructor's grading rubric. Asking the model to "grade this" without a rubric produces vague praise; anchoring it to specific point deductions exposes weak evidence immediately:</p>
+<pre><code>Grade my practice essay below strictly against this 20-point rubric:
+- Thesis clarity &amp; historical scope (5 pts)
+- Two primary-source examples with dates (8 pts)
+- Counterargument addressed directly (4 pts)
+- Concise conclusion without new claims (3 pts)
+Output a score per criterion, quote the exact weak sentence, and suggest one concrete revision I can write myself.</code></pre>
 
-<h2>Step-by-Step Implementation Checklist for Prompt Engineering for Students</h2>
-<p>Applying prompt engineering for students consistently in real projects comes down to a repeatable workflow. Instead of memorizing isolated rules, use the reference table and practical steps below whenever you build, review, or optimize a page.</p>
-<div style="overflow-x:auto;margin:20px 0;">
-<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
-  <thead style="background:#f1f5f9;text-align:left;"><tr><th>Stage</th><th>What to Check</th><th>Why It Matters</th></tr></thead>
+<h2>Exam-Prep Prompt Modes Compared</h2>
+<p>Different weeks in a semester call for different prompting styles. Use this table to match your study goal to the right constraint:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Prompt Mode</th>
+      <th>Best Exam Phase</th>
+      <th>Required Student Input</th>
+      <th>Key Output Constraint</th>
+      <th>Common Failure Mode</th>
+    </tr>
+  </thead>
   <tbody>
-  <tr><td><strong>Planning &amp; Structure</strong></td><td>Define clear inputs, goals, and edge cases before writing code or content</td><td>Prevents rework and thin/duplicate output</td></tr>
-<tr><td><strong>Verification &amp; Testing</strong></td><td>Test with empty, invalid, and mobile/slow-network conditions</td><td>Catches silent bugs before users or crawlers hit them</td></tr>
-<tr><td><strong>Maintenance &amp; SEO</strong></td><td>Keep links, metadata, and documentation updated as tools evolve</td><td>Builds long-term reliability and search trust</td></tr>
+    <tr>
+      <td>Feynman Simplifier</td>
+      <td>First pass on a new chapter</td>
+      <td>Concept name + your current course level</td>
+      <td>1 analogy + 1 worked example + 2 traps</td>
+      <td>Oversimplifies edge cases tested on exams</td>
+    </tr>
+    <tr>
+      <td>Socratic Drill</td>
+      <td>Problem-set practice</td>
+      <td>Your partial attempt or first equation</td>
+      <td>Never reveal final answer before user reply</td>
+      <td>Model leaks the solution if prompt is vague</td>
+    </tr>
+    <tr>
+      <td>Distractor Quizzer</td>
+      <td>Multiple-choice prep</td>
+      <td>Lecture notes or chapter objectives</td>
+      <td>4 options where wrong choices reflect real bugs</td>
+      <td>Trivial wrong options that are too easy to spot</td>
+    </tr>
+    <tr>
+      <td>Rubric Grader</td>
+      <td>Essay &amp; short-answer mocks</td>
+      <td>Timed draft + professor's point breakdown</td>
+      <td>Deduct points per missing claim; quote text</td>
+      <td>Polite grade inflation without specific edits</td>
+    </tr>
+    <tr>
+      <td>Error-Log Postmortem</td>
+      <td>Final 72 hours before exam</td>
+      <td>3–5 questions you missed on past quizzes</td>
+      <td>Group mistakes by root cause (concept vs. rush)</td>
+      <td>Re-explaining things you already know well</td>
+    </tr>
   </tbody>
 </table>
-</div>
 
-<h2>Practical Workflow: Applying This in 15 Minutes</h2>
-<p>Whether you are a student building a semester project, a solo creator growing a blog, or a developer shipping a web utility, following a structured 15-minute review habit prevents 90% of avoidable mistakes:</p>
-<ol>
-  <li>Audit your current setup first so you fix the highest-impact bottleneck rather than guessing.</li>
-  <li>Keep changes small, testable, and reversible—verify one page or module before rolling out site-wide.</li>
-  <li>Test on both desktop and mobile viewports (375px width) and check browser DevTools for console or network errors.</li>
-  <li>Document the final pattern in your project README or team checklist so future updates stay consistent.</li>
-</ol>
-<p>By combining clear structure, real-world testing, and honest documentation, your work becomes easier for both human readers and search engines to trust and recommend.</p>
-
-
-<h2>Real-World Troubleshooting &amp; Edge Cases for Prompt Engineering for Students</h2>
-<p>Reading a tutorial is easy when every input is clean and every environment matches the example. In real student projects, client websites, and production workflows, bugs almost always appear at the boundaries: empty inputs, slow mobile connections, unexpected character encoding, or mismatched versions. Knowing how to diagnose those edge cases systematically saves hours of trial-and-error.</p>
-
-<h3>1. Isolating the Root Cause Quickly</h3>
-<p>Whenever something behaves differently from what you expected, resist the urge to change three settings at once. Change one variable, test immediately, and observe the exact output in your terminal, browser DevTools, or database console. Keeping a small, reproducible test case makes it obvious whether the issue comes from your syntax, your data format, or an external service.</p>
-
-<h3>2. Designing for Mobile, Low-Bandwidth, and Accessibility</h3>
-<p>More than half of everyday readers and students open guides and web tools on mobile devices. Clean semantic headings, readable font sizes, lightweight compressed images, and keyboard-accessible controls ensure your work remains fast and usable everywhere—not just on a wide desktop monitor.</p>
-
-<h3>3. Maintaining Long-Term Quality &amp; Search Visibility</h3>
-<p>Search engines and human readers reward pages that stay accurate over time. Whenever you update a workflow, revisit your page title, meta description, internal links, and examples so nothing points to deprecated commands or outdated screenshots. Consistent internal linking between related tutorials and interactive utilities helps visitors discover the next logical step without leaving your site.</p>
-
-<h2>Complete Internal Learning Path (Related Guides &amp; Tools)</h2>
-<p>To get the most out of <strong>Prompt Engineering for Students</strong>, combine this guide with our step-by-step companion resources across QuickGenAI:</p>
+<h2>Real-World Edge Cases That Trip Students Up</h2>
 <ul>
-  <li><a href="https://quickgenai.in/blog">Browse All Curated Guides on QuickGenAI Blog</a> — explore our full library of coding, SEO, and AI literacy tutorials.</li>
-  <li><a href="https://quickgenai.in/technical-seo-checklist-for-new-websites">Technical SEO Checklist for New Websites</a> — audit canonicals, sitemaps, robots.txt, and indexation cleanly.</li>
-  <li><a href="https://quickgenai.in/how-to-debug-python-errors-step-by-step">How to Debug Python Errors Step by Step</a> — read tracebacks from bottom to top and isolate bugs fast.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-explainer">QuickGenAI Code Explainer Tool</a> — paste any unfamiliar snippet for a plain-English breakdown.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-debugger">QuickGenAI Code Debugger Tool</a> — inspect error messages and review safer fixes before committing.</li>
+  <li><strong>Context-window drift in marathon threads:</strong> After 15 or 20 messages in the same chat, language models gradually forget your early "don't show the answer" rule. Start a fresh chat for each chapter and paste your core constraints in the first message.</li>
+  <li><strong>Multiple-choice distractor training:</strong> On standardized or LMS quizzes, wrong answers are designed around common calculation slips (forgetting to square a radius, reversing an inequality sign). Explicitly ask the AI to generate distractors based on those exact traps, then practice spotting why each wrong option fails.</li>
+  <li><strong>Unit and sign drops in multi-step numericals:</strong> Models occasionally drop negative signs or silently switch between grams and kilograms mid-derivation. Add <code>Show explicit units on every line of algebra</code> to any physics, chemistry, or engineering prompt.</li>
+  <li><strong>Syllabus mismatch:</strong> University courses often use specific notation (e.g., 1-based vs. 0-based indexing in algorithms, or different sign conventions in thermodynamics). Paste one solved example from your professor's slides so the model mirrors your course's exact notation.</li>
 </ul>
 
 <div class="faq-section">
@@ -1235,6 +1262,18 @@ crossorigin="anonymous"></script>
       <span>Can AI solve math and physics numericals reliably?</span><span class="faq-icon">+</span>
     </button>
     <div class="faq-answer"><p>AI is great for explaining steps, but it can still make arithmetic slips. Always verify calculations yourself or check against your textbook answer key.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>How do I stop an AI tutor from giving away the answer too early?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>Add a strict constraint such as "Ask me one question at a time and do not reveal the solution until I submit my attempt." If the chat gets long and the model forgets that rule, open a new conversation and re-paste the instruction.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>Should I upload full textbook PDFs or paste specific lecture sections?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>Pasting the specific two or three pages you are revising works much better than uploading a 600-page textbook. Smaller, focused context prevents the model from pulling irrelevant chapters or mixing up notation from different sections.</p></div>
   </div>
 </div>
 

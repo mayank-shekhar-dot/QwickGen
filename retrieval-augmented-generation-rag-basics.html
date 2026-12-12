@@ -1145,7 +1145,7 @@ crossorigin="anonymous"></script>
 </ul>
 
 <h2>Grounded Prompt Pattern</h2>
-<p>Here is a concrete, minimal example you can test and adapt right away:</p>
+<p>Anchor your generation step with an explicit refusal instruction so the model never fills gaps from memory:</p>
 <pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;"><code>Answer using ONLY the context below. If the answer is not in the context, say 'I do not have enough information.'
 
 Context:
@@ -1159,53 +1159,82 @@ Question: {user_question}</code></pre>
   <li>Pure vector search can miss exact product codes or error numbers—hybrid keyword + vector search helps.</li>
   <li>Never skip source citations if users need to verify answers.</li>
 </ol>
-<p>Want to speed up your workflow further? Pair this guide with our free <a href="https://quickgenai.in/ai-tools/code-explainer">Code Explainer</a> or <a href="https://quickgenai.in/ai-tools/code-debugger">Code Debugger</a>.</p>
+<p>When building or debugging your chunking and retrieval scripts, you can trace edge-case errors faster with our <a href="https://quickgenai.in/ai-tools/code-explainer">Code Explainer</a> or <a href="https://quickgenai.in/ai-tools/code-debugger">Code Debugger</a>.</p>
 
+<h2>Measuring RAG Quality With Three Lightweight Metrics</h2>
+<p>Guessing whether a chunk-size tweak improved your RAG bot by "trying three questions" is unreliable. Build a 25-question test sheet with known answers and source filenames, then score every pipeline change across three distinct metrics:</p>
+<ul>
+  <li><strong>Context Recall:</strong> Did the retriever fetch the exact source chunk containing the answer inside the top-k results? If not, no amount of prompt tuning will fix the final answer.</li>
+  <li><strong>Faithfulness (Groundedness):</strong> Does every claim in the generated reply trace directly back to the retrieved chunks without outside extrapolation?</li>
+  <li><strong>Answer Relevance:</strong> Did the response actually answer the user's question concisely rather than dumping unrelated paragraphs from the retrieved context?</li>
+</ul>
+<p>Separating retrieval failures (Context Recall) from generation failures (Faithfulness) immediately tells you whether to fix your chunking/search index or tighten your system prompt. Log the retrieved chunk IDs and similarity scores on every production query so you can inspect the exact evidence the model saw whenever a user reports a wrong answer.</p>
 
-<h2>Step-by-Step Implementation Checklist for Retrieval-Augmented Generation (RAG) Basics Explained</h2>
-<p>Applying retrieval-augmented generation (rag) basics explained consistently in real projects comes down to a repeatable workflow. Instead of memorizing isolated rules, use the reference table and practical steps below whenever you build, review, or optimize a page.</p>
-<div style="overflow-x:auto;margin:20px 0;">
-<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
-  <thead style="background:#f1f5f9;text-align:left;"><tr><th>Stage</th><th>What to Check</th><th>Why It Matters</th></tr></thead>
+<h2>Chunk Size vs. Overlap Trade-Offs</h2>
+<p>Chunking is the quietest lever in RAG accuracy. If you split a 40-page manual into 150-token slices, a sentence like <em>"It expires after 14 days unless renewed"</em> gets separated from the heading that tells you what <em>"It"</em> refers to. If you jump to 2,000-token chunks, your top-5 retrieval fills the prompt with noisy paragraphs that dilute the exact answer.</p>
+<p>A reliable starting baseline is <strong>400–600 tokens per chunk with 15% overlap (~60–80 tokens)</strong>, split on Markdown headings or paragraph boundaries rather than mid-sentence character counts. Better yet, prepend a lightweight breadcrumb header to every chunk before embedding it—for example, <code>[Doc: refund-policy.md | Section: EU Returns]</code>—so the embedding vector preserves topic context even for short paragraphs.</p>
+
+<h2>Hybrid Search + Tenant Filtering Pattern</h2>
+<p>Pure vector search excels at synonyms ("cancel subscription" matching "terminate membership") but often misses exact identifiers like <code>ERR-4091</code> or <code>SKU-882A</code>. Combining BM25 keyword search with vector similarity—and filtering permissions <em>inside</em> the query—solves both:</p>
+<pre><code># 1. Filter by tenant/user ACL BEFORE ranking top-k chunks
+# 2. Merge vector similarity + keyword rank via Reciprocal Rank Fusion (RRF)
+def rrf_merge(vector_hits, keyword_hits, k=60):
+    scores = {}
+    for rank, doc_id in enumerate(vector_hits):
+        scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (k + rank + 1)
+    for rank, doc_id in enumerate(keyword_hits):
+        scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (k + rank + 1)
+    return sorted(scores.items(), key=lambda x: x[1], reverse=True)</code></pre>
+
+<h2>RAG Design Decisions Compared</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Design Choice</th>
+      <th>Best Use Case</th>
+      <th>Latency &amp; Cost Impact</th>
+      <th>Primary Failure Mode</th>
+    </tr>
+  </thead>
   <tbody>
-  <tr><td><strong>Planning &amp; Structure</strong></td><td>Define clear inputs, goals, and edge cases before writing code or content</td><td>Prevents rework and thin/duplicate output</td></tr>
-<tr><td><strong>Verification &amp; Testing</strong></td><td>Test with empty, invalid, and mobile/slow-network conditions</td><td>Catches silent bugs before users or crawlers hit them</td></tr>
-<tr><td><strong>Maintenance &amp; SEO</strong></td><td>Keep links, metadata, and documentation updated as tools evolve</td><td>Builds long-term reliability and search trust</td></tr>
+    <tr>
+      <td>Small Chunks (200–300 tokens)</td>
+      <td>FAQs, glossaries, short API references</td>
+      <td>Low token cost; higher index size</td>
+      <td>Loses surrounding definitions and caveats</td>
+    </tr>
+    <tr>
+      <td>Medium Chunks (450–600 tokens)</td>
+      <td>Docs, policies, engineering runbooks</td>
+      <td>Balanced context and prompt cost</td>
+      <td>Can still split wide Markdown tables</td>
+    </tr>
+    <tr>
+      <td>Dense Vector Search Only</td>
+      <td>Conceptual or paraphrased user queries</td>
+      <td>Fast (~15–40 ms)</td>
+      <td>Misses exact error codes, IDs, and acronyms</td>
+    </tr>
+    <tr>
+      <td>Hybrid (BM25 + Vector + RRF)</td>
+      <td>Support portals, codebases, catalogs</td>
+      <td>Slightly slower; much higher recall</td>
+      <td>Requires tuning keyword vs. vector weights</td>
+    </tr>
+    <tr>
+      <td>Cross-Encoder Reranker</td>
+      <td>High-precision legal or medical Q&amp;A</td>
+      <td>Adds 100–300 ms on top-25 candidates</td>
+      <td>Extra compute cost if run on too many chunks</td>
+    </tr>
   </tbody>
 </table>
-</div>
 
-<h2>Practical Workflow: Applying This in 15 Minutes</h2>
-<p>Whether you are a student building a semester project, a solo creator growing a blog, or a developer shipping a web utility, following a structured 15-minute review habit prevents 90% of avoidable mistakes:</p>
-<ol>
-  <li>Audit your current setup first so you fix the highest-impact bottleneck rather than guessing.</li>
-  <li>Keep changes small, testable, and reversible—verify one page or module before rolling out site-wide.</li>
-  <li>Test on both desktop and mobile viewports (375px width) and check browser DevTools for console or network errors.</li>
-  <li>Document the final pattern in your project README or team checklist so future updates stay consistent.</li>
-</ol>
-<p>By combining clear structure, real-world testing, and honest documentation, your work becomes easier for both human readers and search engines to trust and recommend.</p>
-
-
-<h2>Real-World Troubleshooting &amp; Edge Cases for Retrieval-Augmented Generation (RAG) Basics Explained</h2>
-<p>Reading a tutorial is easy when every input is clean and every environment matches the example. In real student projects, client websites, and production workflows, bugs almost always appear at the boundaries: empty inputs, slow mobile connections, unexpected character encoding, or mismatched versions. Knowing how to diagnose those edge cases systematically saves hours of trial-and-error.</p>
-
-<h3>1. Isolating the Root Cause Quickly</h3>
-<p>Whenever something behaves differently from what you expected, resist the urge to change three settings at once. Change one variable, test immediately, and observe the exact output in your terminal, browser DevTools, or database console. Keeping a small, reproducible test case makes it obvious whether the issue comes from your syntax, your data format, or an external service.</p>
-
-<h3>2. Designing for Mobile, Low-Bandwidth, and Accessibility</h3>
-<p>More than half of everyday readers and students open guides and web tools on mobile devices. Clean semantic headings, readable font sizes, lightweight compressed images, and keyboard-accessible controls ensure your work remains fast and usable everywhere—not just on a wide desktop monitor.</p>
-
-<h3>3. Maintaining Long-Term Quality &amp; Search Visibility</h3>
-<p>Search engines and human readers reward pages that stay accurate over time. Whenever you update a workflow, revisit your page title, meta description, internal links, and examples so nothing points to deprecated commands or outdated screenshots. Consistent internal linking between related tutorials and interactive utilities helps visitors discover the next logical step without leaving your site.</p>
-
-<h2>Complete Internal Learning Path (Related Guides &amp; Tools)</h2>
-<p>To get the most out of <strong>Retrieval-Augmented Generation (RAG) Basics Explained</strong>, combine this guide with our step-by-step companion resources across QuickGenAI:</p>
+<h2>Production Edge Cases That Break RAG Pipelines</h2>
 <ul>
-  <li><a href="https://quickgenai.in/blog">Browse All Curated Guides on QuickGenAI Blog</a> — explore our full library of coding, SEO, and AI literacy tutorials.</li>
-  <li><a href="https://quickgenai.in/technical-seo-checklist-for-new-websites">Technical SEO Checklist for New Websites</a> — audit canonicals, sitemaps, robots.txt, and indexation cleanly.</li>
-  <li><a href="https://quickgenai.in/how-to-debug-python-errors-step-by-step">How to Debug Python Errors Step by Step</a> — read tracebacks from bottom to top and isolate bugs fast.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-explainer">QuickGenAI Code Explainer Tool</a> — paste any unfamiliar snippet for a plain-English breakdown.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-debugger">QuickGenAI Code Debugger Tool</a> — inspect error messages and review safer fixes before committing.</li>
+  <li><strong>ACL / permission leakage:</strong> Never fetch global top-5 chunks and filter out unauthorized docs afterward—you may end up with zero allowed chunks, or accidentally leak restricted snippets. Apply <code>WHERE tenant_id = ?</code> inside the retrieval query itself.</li>
+  <li><strong>Stale chunks after document updates:</strong> When a policy PDF is updated, delete all previous chunks linked to that <code>document_id</code> before inserting new ones, or the model will cite contradictory old and new rules side by side.</li>
+  <li><strong>Garbled multi-column PDFs:</strong> Basic text extractors read two-column PDFs straight across the page, scrambling tables. Convert PDFs with a layout-aware parser into clean Markdown tables before chunking.</li>
 </ul>
 
 <div class="faq-section">
@@ -1221,6 +1250,18 @@ Question: {user_question}</code></pre>
       <span>Do I always need a dedicated vector database?</span><span class="faq-icon">+</span>
     </button>
     <div class="faq-answer"><p>For small projects under a few thousand chunks, SQLite or PostgreSQL with pgvector is more than enough.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>What chunk size and overlap should I start with for a documentation chatbot?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>Start with 400 to 600 tokens per chunk and roughly 15% overlap (60 to 80 tokens), splitting on headings and paragraphs first. Prepend the document title and section heading to each chunk so short paragraphs never lose their subject.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>How do I stop my RAG system from leaking private documents across users?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>Store tenant_id or user_role metadata on every chunk and enforce that filter inside the vector/hybrid search query before ranking top-k results. Never rely on prompt instructions like "only show the user's own data" for access control.</p></div>
   </div>
 </div>
 

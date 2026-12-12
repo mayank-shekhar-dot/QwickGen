@@ -1144,7 +1144,7 @@ crossorigin="anonymous"></script>
 </ul>
 
 <h2>Simple Markdown Note Template</h2>
-<p>Here is a concrete, minimal example you can test and adapt right away:</p>
+<p>Use this compact Markdown layout for every data structure or system concept you study:</p>
 <pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;"><code># Topic: Binary Search
 - Idea: Halve sorted search space each step -> O(log n)
 - Pitfall: Use mid = left + (right - left) // 2
@@ -1156,53 +1156,89 @@ crossorigin="anonymous"></script>
   <li>Tag notes by subject (<code>#python</code>, <code>#sql</code>, <code>#os</code>) rather than burying them 6 folders deep.</li>
   <li>Close the notes and rewrite the code from memory before moving on.</li>
 </ol>
-<p>Want to speed up your workflow further? Pair this guide with our free <a href="https://quickgenai.in/ai-tools/code-explainer">Code Explainer</a> or <a href="https://quickgenai.in/ai-tools/code-debugger">Code Debugger</a>.</p>
+<p>Whenever a textbook snippet or compiler error slows down your note cleanup, run it through the <a href="https://quickgenai.in/ai-tools/code-explainer">Code Explainer</a> or <a href="https://quickgenai.in/ai-tools/code-debugger">Code Debugger</a> before archiving the lesson.</p>
 
+<h2>The Weekly 15-Minute Consolidation Routine</h2>
+<p>Raw lecture notes decay fast if you never revisit them until finals week. Set a recurring 15-minute calendar block every Friday afternoon to process the week's rough files:</p>
+<ol>
+  <li><strong>Promote 1–2 evergreen notes:</strong> Move any reusable concept (like HTTP status codes, Git rebase commands, or Dijkstra's invariant) from your semester folder into your permanent topic vault.</li>
+  <li><strong>Test every code snippet once:</strong> Run the 6-line examples in your notes to confirm they still execute cleanly without missing imports.</li>
+  <li><strong>Generate 3 retrieval questions from your own text:</strong> Paste your cleaned Markdown note into an AI chat with a strict constraint: <em>"Using only the note below, write 3 short-answer questions that test edge cases and time complexity. Wait for my answers before grading."</em></li>
+</ol>
+<p>Over a 14-week semester, that 15-minute Friday habit builds a personal, battle-tested engineering handbook that stays useful long after the final exam ends. When you start internship interviews, you will already have clean, runnable examples and real debugging stories ready to review in minutes instead of digging through old university portals.</p>
 
-<h2>Step-by-Step Implementation Checklist for Note-Taking Systems for Computer Science Students</h2>
-<p>Applying note-taking systems for computer science students consistently in real projects comes down to a repeatable workflow. Instead of memorizing isolated rules, use the reference table and practical steps below whenever you build, review, or optimize a page.</p>
-<div style="overflow-x:auto;margin:20px 0;">
-<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
-  <thead style="background:#f1f5f9;text-align:left;"><tr><th>Stage</th><th>What to Check</th><th>Why It Matters</th></tr></thead>
+<h2>The Two-Vault Architecture: Semester Notes vs. Evergreen Reference</h2>
+<p>Most computer science students organize notes strictly by course code (<code>CS204/Week4.md</code>). That works until you graduate from Data Structures and realize your best explanation of Dijkstra's algorithm is buried inside an archived semester folder you never open again. Split your system into two lightweight layers:</p>
+<ul>
+  <li><strong>Inbox / Course Log:</strong> Dated lecture notes, assignment specs, and exam dates organized by semester.</li>
+  <li><strong>Evergreen Topic Vault:</strong> Clean, updated reference notes grouped by domain (<code>/algorithms</code>, <code>/sql</code>, <code>/linux-cli</code>, <code>/networking</code>) that you refine across multiple classes and internships.</li>
+</ul>
+
+<h2>CS Note-Taking Systems Compared</h2>
+<p>No single tool fits every class. Choose based on whether the course is math-heavy, systems-heavy, or project-based:</p>
+<table>
+  <thead>
+    <tr>
+      <th>System</th>
+      <th>Best CS Use Case</th>
+      <th>Code Snippet Support</th>
+      <th>Search Speed</th>
+      <th>Main Trap to Avoid</th>
+    </tr>
+  </thead>
   <tbody>
-  <tr><td><strong>Planning &amp; Structure</strong></td><td>Define clear inputs, goals, and edge cases before writing code or content</td><td>Prevents rework and thin/duplicate output</td></tr>
-<tr><td><strong>Verification &amp; Testing</strong></td><td>Test with empty, invalid, and mobile/slow-network conditions</td><td>Catches silent bugs before users or crawlers hit them</td></tr>
-<tr><td><strong>Maintenance &amp; SEO</strong></td><td>Keep links, metadata, and documentation updated as tools evolve</td><td>Builds long-term reliability and search trust</td></tr>
+    <tr>
+      <td>Markdown + Git Repo</td>
+      <td>Algorithms, CLI, Web Dev, Bug Logs</td>
+      <td>Native fenced blocks + syntax highlighting</td>
+      <td>Instant via <code>rg</code> or VS Code</td>
+      <td>Weak for hand-drawn trees &amp; state diagrams</td>
+    </tr>
+    <tr>
+      <td>Obsidian (Local Vault)</td>
+      <td>Linking OS, Networks &amp; Architecture concepts</td>
+      <td>Markdown code blocks + local file links</td>
+      <td>Instant local full-text search</td>
+      <td>Spending hours tweaking plugins instead of studying</td>
+    </tr>
+    <tr>
+      <td>Jupyter / Quarto Notebooks</td>
+      <td>Machine Learning, Linear Algebra, Python Labs</td>
+      <td>Live executable cells + inline plots</td>
+      <td>Moderate (JSON structure is noisy)</td>
+      <td>Hidden cell execution state breaks reproducibility</td>
+    </tr>
+    <tr>
+      <td>Paper / Tablet + Anki</td>
+      <td>Discrete Math, Proofs, CPU Pipelines</td>
+      <td>Poor for code; great for diagrams</td>
+      <td>Slow unless tagged &amp; digitized</td>
+      <td>Creating bloated 300-word Anki cards</td>
+    </tr>
+    <tr>
+      <td>Notion Databases</td>
+      <td>Capstone project tracking &amp; syllabus hubs</td>
+      <td>Good code blocks, no offline execution</td>
+      <td>Cloud-dependent; slower on large workspaces</td>
+      <td>Building aesthetic dashboards with thin content</td>
+    </tr>
   </tbody>
 </table>
-</div>
 
-<h2>Practical Workflow: Applying This in 15 Minutes</h2>
-<p>Whether you are a student building a semester project, a solo creator growing a blog, or a developer shipping a web utility, following a structured 15-minute review habit prevents 90% of avoidable mistakes:</p>
-<ol>
-  <li>Audit your current setup first so you fix the highest-impact bottleneck rather than guessing.</li>
-  <li>Keep changes small, testable, and reversible—verify one page or module before rolling out site-wide.</li>
-  <li>Test on both desktop and mobile viewports (375px width) and check browser DevTools for console or network errors.</li>
-  <li>Document the final pattern in your project README or team checklist so future updates stay consistent.</li>
-</ol>
-<p>By combining clear structure, real-world testing, and honest documentation, your work becomes easier for both human readers and search engines to trust and recommend.</p>
+<h2>Example: The 60-Second Lab Bug Postmortem</h2>
+<p>The highest-ROI notes you will ever write are not lecture summaries—they are 5-line records of bugs that cost you an hour in lab. Next semester, when the same linker or database error appears, you solve it in ten seconds:</p>
+<pre><code># Bug: PostgreSQL "operator does not exist: integer = text"
+- Context: Filtering user_id from Flask query param (`request.args.get("id")`)
+- Root Cause: Query params arrive as strings; SQLAlchemy compared string to INT column
+- Fix: Cast and validate early -&gt; `user_id = int(request.args["id"])` (return 400 on ValueError)
+- Rule: Never pass raw query string values into typed filters without explicit parsing.</code></pre>
 
-
-<h2>Real-World Troubleshooting &amp; Edge Cases for Note-Taking Systems for Computer Science Students</h2>
-<p>Reading a tutorial is easy when every input is clean and every environment matches the example. In real student projects, client websites, and production workflows, bugs almost always appear at the boundaries: empty inputs, slow mobile connections, unexpected character encoding, or mismatched versions. Knowing how to diagnose those edge cases systematically saves hours of trial-and-error.</p>
-
-<h3>1. Isolating the Root Cause Quickly</h3>
-<p>Whenever something behaves differently from what you expected, resist the urge to change three settings at once. Change one variable, test immediately, and observe the exact output in your terminal, browser DevTools, or database console. Keeping a small, reproducible test case makes it obvious whether the issue comes from your syntax, your data format, or an external service.</p>
-
-<h3>2. Designing for Mobile, Low-Bandwidth, and Accessibility</h3>
-<p>More than half of everyday readers and students open guides and web tools on mobile devices. Clean semantic headings, readable font sizes, lightweight compressed images, and keyboard-accessible controls ensure your work remains fast and usable everywhere—not just on a wide desktop monitor.</p>
-
-<h3>3. Maintaining Long-Term Quality &amp; Search Visibility</h3>
-<p>Search engines and human readers reward pages that stay accurate over time. Whenever you update a workflow, revisit your page title, meta description, internal links, and examples so nothing points to deprecated commands or outdated screenshots. Consistent internal linking between related tutorials and interactive utilities helps visitors discover the next logical step without leaving your site.</p>
-
-<h2>Complete Internal Learning Path (Related Guides &amp; Tools)</h2>
-<p>To get the most out of <strong>Note-Taking Systems for Computer Science Students</strong>, combine this guide with our step-by-step companion resources across QuickGenAI:</p>
+<h2>Edge Cases That Break Student Note Systems</h2>
 <ul>
-  <li><a href="https://quickgenai.in/blog">Browse All Curated Guides on QuickGenAI Blog</a> — explore our full library of coding, SEO, and AI literacy tutorials.</li>
-  <li><a href="https://quickgenai.in/technical-seo-checklist-for-new-websites">Technical SEO Checklist for New Websites</a> — audit canonicals, sitemaps, robots.txt, and indexation cleanly.</li>
-  <li><a href="https://quickgenai.in/how-to-debug-python-errors-step-by-step">How to Debug Python Errors Step by Step</a> — read tracebacks from bottom to top and isolate bugs fast.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-explainer">QuickGenAI Code Explainer Tool</a> — paste any unfamiliar snippet for a plain-English breakdown.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-debugger">QuickGenAI Code Debugger Tool</a> — inspect error messages and review safer fixes before committing.</li>
+  <li><strong>Screenshot-only lecture notes:</strong> Pasting 30 slide screenshots or terminal images into a doc makes text search impossible. Always transcribe error strings, CLI flags, and theorem names as plain text.</li>
+  <li><strong>Unrunnable pseudocode:</strong> Copying half a function from lecture slides without imports or sample inputs leaves you stuck during exam prep. Every code note should either compile/run as-is or clearly mark omitted setup.</li>
+  <li><strong>Plugin procrastination:</strong> Configuring custom CSS, graph animations, and auto-tagging scripts feels like studying, but builds zero recall. Keep your folder depth to two levels and start writing.</li>
+  <li><strong>Overstuffed flashcards:</strong> Anki works for atomic facts (e.g., "Worst-case time of QuickSort vs. MergeSort"), not entire 20-line implementations.</li>
 </ul>
 
 <div class="faq-section">
@@ -1218,6 +1254,18 @@ crossorigin="anonymous"></script>
       <span>Can AI help turn notes into revision quizzes?</span><span class="faq-icon">+</span>
     </button>
     <div class="faq-answer"><p>Yes—paste your own bullet notes into an AI chat and ask for 5 short-answer test questions.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>Should I store my computer science notes in a Git repository?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>Yes, storing Markdown notes in a private Git repository gives you free version history, effortless syncing across laptops, and instant grep search. Just make sure you never commit assignment solutions to a public repo while a course is active.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>How do I take notes during fast-paced live coding lectures?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>Do not try to transcribe every keystroke the professor types. Instead, jot down timestamps, why a design choice was made, and any edge cases mentioned out loud—then clean up the runnable code snippet within 24 hours while it is fresh.</p></div>
   </div>
 </div>
 

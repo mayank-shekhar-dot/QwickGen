@@ -1145,7 +1145,7 @@ crossorigin="anonymous"></script>
 </ul>
 
 <h2>Fenced Code Block With Language</h2>
-<p>Here is a concrete, minimal example you can test and adapt right away:</p>
+<p>Tag every fenced code block with its language name so documentation renderers apply accurate syntax highlighting:</p>
 <pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;"><code>```python
 def greet(name):
     return f'Hello, {name}'
@@ -1159,52 +1159,94 @@ def greet(name):
 </ol>
 <p>Want to speed up your workflow further? Pair this guide with our free <a href="https://quickgenai.in/ai-tools/code-explainer">Code Explainer</a> or <a href="https://quickgenai.in/ai-tools/code-debugger">Code Debugger</a>.</p>
 
+<h2>GitHub Flavored Markdown: Tables, Callouts, and Collapsible Sections</h2>
+<p>Basic CommonMark handles headings and lists, but developer READMEs and technical blogs often need structured comparison tables, warning callouts, and collapsible log outputs. GitHub Flavored Markdown (GFM) supports pipe tables with column alignment and alert blockquotes out of the box:</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;margin:16px 0 24px;"><code>| Command | Purpose | Default Port |
+| :--- | :--- | :---: |
+| `npm run dev` | Local hot-reload server | 3000 |
+| `npm run build` | Production static bundle | — |
 
-<h2>Step-by-Step Implementation Checklist for Markdown Formatting Guide for Docs, READMEs, and Blogs</h2>
-<p>Applying markdown formatting guide for docs, readmes, and blogs consistently in real projects comes down to a repeatable workflow. Instead of memorizing isolated rules, use the reference table and practical steps below whenever you build, review, or optimize a page.</p>
-<div style="overflow-x:auto;margin:20px 0;">
-<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
-  <thead style="background:#f1f5f9;text-align:left;"><tr><th>Stage</th><th>What to Check</th><th>Why It Matters</th></tr></thead>
+&gt; [!WARNING]
+&gt; Never commit `.env.local` files containing API secrets to a public repository.
+
+&lt;details&gt;
+&lt;summary&gt;View full stack trace&lt;/summary&gt;
+
+```text
+TypeError: Cannot read properties of undefined (reading 'slug')
+```
+
+&lt;/details&gt;</code></pre>
+<p>Notice the blank line inside <code>&lt;details&gt;</code> before the fenced code block: most Markdown parsers require an empty line after <code>&lt;/summary&gt;</code> to switch back from raw HTML mode into Markdown parsing.</p>
+
+<h2>CommonMark vs. GitHub Flavored Markdown (GFM) vs. MDX</h2>
+<p>Not every platform renders Markdown identically. Check this compatibility table before adopting advanced syntax in shared docs:</p>
+<table style="width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:15px;">
+  <thead>
+    <tr style="background:#f8fafc;">
+      <th style="border:1px solid #e5e7eb;padding:10px 12px;text-align:left;">Feature</th>
+      <th style="border:1px solid #e5e7eb;padding:10px 12px;text-align:left;">CommonMark</th>
+      <th style="border:1px solid #e5e7eb;padding:10px 12px;text-align:left;">GitHub Flavored (GFM)</th>
+      <th style="border:1px solid #e5e7eb;padding:10px 12px;text-align:left;">MDX (Astro / Next.js)</th>
+    </tr>
+  </thead>
   <tbody>
-  <tr><td><strong>Planning &amp; Structure</strong></td><td>Define clear inputs, goals, and edge cases before writing code or content</td><td>Prevents rework and thin/duplicate output</td></tr>
-<tr><td><strong>Verification &amp; Testing</strong></td><td>Test with empty, invalid, and mobile/slow-network conditions</td><td>Catches silent bugs before users or crawlers hit them</td></tr>
-<tr><td><strong>Maintenance &amp; SEO</strong></td><td>Keep links, metadata, and documentation updated as tools evolve</td><td>Builds long-term reliability and search trust</td></tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Fenced code blocks (<code>```</code>)</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Yes</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Yes</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Yes</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Pipe tables &amp; strikethrough</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">No</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Yes</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">With <code>remark-gfm</code></td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Task checkboxes (<code>- [x]</code>)</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">No</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Yes</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">With <code>remark-gfm</code></td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">GitHub Alert blocks (<code>[!NOTE]</code>)</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">No</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Yes (GitHub UI)</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Requires custom plugin</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Interactive JSX components</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">No</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">No</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Yes</td>
+    </tr>
   </tbody>
 </table>
-</div>
 
-<h2>Practical Workflow: Applying This in 15 Minutes</h2>
-<p>Whether you are a student building a semester project, a solo creator growing a blog, or a developer shipping a web utility, following a structured 15-minute review habit prevents 90% of avoidable mistakes:</p>
-<ol>
-  <li>Audit your current setup first so you fix the highest-impact bottleneck rather than guessing.</li>
-  <li>Keep changes small, testable, and reversible—verify one page or module before rolling out site-wide.</li>
-  <li>Test on both desktop and mobile viewports (375px width) and check browser DevTools for console or network errors.</li>
-  <li>Document the final pattern in your project README or team checklist so future updates stay consistent.</li>
-</ol>
-<p>By combining clear structure, real-world testing, and honest documentation, your work becomes easier for both human readers and search engines to trust and recommend.</p>
-
-
-<h2>Real-World Troubleshooting &amp; Edge Cases for Markdown Formatting Guide for Docs, READMEs, and Blogs</h2>
-<p>Reading a tutorial is easy when every input is clean and every environment matches the example. In real student projects, client websites, and production workflows, bugs almost always appear at the boundaries: empty inputs, slow mobile connections, unexpected character encoding, or mismatched versions. Knowing how to diagnose those edge cases systematically saves hours of trial-and-error.</p>
-
-<h3>1. Isolating the Root Cause Quickly</h3>
-<p>Whenever something behaves differently from what you expected, resist the urge to change three settings at once. Change one variable, test immediately, and observe the exact output in your terminal, browser DevTools, or database console. Keeping a small, reproducible test case makes it obvious whether the issue comes from your syntax, your data format, or an external service.</p>
-
-<h3>2. Designing for Mobile, Low-Bandwidth, and Accessibility</h3>
-<p>More than half of everyday readers and students open guides and web tools on mobile devices. Clean semantic headings, readable font sizes, lightweight compressed images, and keyboard-accessible controls ensure your work remains fast and usable everywhere—not just on a wide desktop monitor.</p>
-
-<h3>3. Maintaining Long-Term Quality &amp; Search Visibility</h3>
-<p>Search engines and human readers reward pages that stay accurate over time. Whenever you update a workflow, revisit your page title, meta description, internal links, and examples so nothing points to deprecated commands or outdated screenshots. Consistent internal linking between related tutorials and interactive utilities helps visitors discover the next logical step without leaving your site.</p>
-
-<h2>Complete Internal Learning Path (Related Guides &amp; Tools)</h2>
-<p>To get the most out of <strong>Markdown Formatting Guide for Docs, READMEs, and Blogs</strong>, combine this guide with our step-by-step companion resources across QuickGenAI:</p>
+<h2>Markdown Formatting Pitfalls That Break Rendering</h2>
 <ul>
-  <li><a href="https://quickgenai.in/blog">Browse All Curated Guides on QuickGenAI Blog</a> — explore our full library of coding, SEO, and AI literacy tutorials.</li>
-  <li><a href="https://quickgenai.in/technical-seo-checklist-for-new-websites">Technical SEO Checklist for New Websites</a> — audit canonicals, sitemaps, robots.txt, and indexation cleanly.</li>
-  <li><a href="https://quickgenai.in/how-to-debug-python-errors-step-by-step">How to Debug Python Errors Step by Step</a> — read tracebacks from bottom to top and isolate bugs fast.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-explainer">QuickGenAI Code Explainer Tool</a> — paste any unfamiliar snippet for a plain-English breakdown.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-debugger">QuickGenAI Code Debugger Tool</a> — inspect error messages and review safer fixes before committing.</li>
+  <li><strong>Showing triple backticks inside a Markdown tutorial:</strong> If you document a fenced code block inside another fenced code block using three backticks on both, the inner <code>```</code> closes the outer block early. Wrap the outer block in four backticks (<code>````markdown</code>) instead.</li>
+  <li><strong>Inconsistent list indentation:</strong> Mixing 2-space and 4-space indentation for nested bullets causes some parsers to flatten sub-items or turn them into indented code blocks. Stick to 2 spaces for unordered lists and 3–4 spaces for numbered lists, or run Prettier / <code>markdownlint</code> on commit.</li>
+  <li><strong>Unescaped underscores in variable names or URLs:</strong> In older Markdown parsers, <code>my_var_one and my_var_two</code> can accidentally italicize everything between the two underscores. Always wrap identifiers in backticks (<code>`my_var_one`</code>).</li>
+  <li><strong>Using spaces in image or anchor filenames:</strong> A link like <code>[Setup Guide](setup guide.md)</code> fails in many strict parsers. Use hyphens in filenames or wrap the path in angle brackets: <code>&lt;setup guide.md&gt;</code>.</li>
 </ul>
+
+<h2>Reference-Style Links and Frontmatter for Technical Blogs</h2>
+<p>When a technical post cites six or seven documentation URLs in a single section, inline links clutter the raw Markdown and make editing painful. Reference-style links keep your prose readable in any plain-text editor while grouping all URLs neatly at the bottom of the file:</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;margin:16px 0 24px;"><code>---
+title: "Markdown Formatting Guide for Docs and Blogs"
+date: "2026-04-12"
+description: "Practical GFM tables, callouts, and reference links."
+---
+
+Check the [CommonMark spec][cm-spec] or test snippets in the [GFM docs][gfm].
+
+[cm-spec]: https://spec.commonmark.org/
+[gfm]: https://github.github.com/gfm/</code></pre>
+<p>Static site generators like Astro, Hugo, and Jekyll parse that YAML frontmatter block between triple dashes (<code>---</code>) to populate your HTML <code>&lt;title&gt;</code>, publication date, and meta description automatically. Before committing long documentation files, run <code>npx markdownlint-cli2 "**/*.md"</code> to catch inconsistent heading levels, trailing spaces, or missing blank lines around code fences.</p>
+<p>When writing technical documentation for open-source projects, also keep line lengths predictable and prefer one sentence per line in raw <code>.md</code> source files when possible. Putting each sentence on its own line does not affect the rendered HTML output at all, because Markdown collapses single line breaks into spaces—yet it makes Git pull request diffs dramatically cleaner to review whenever a contributor fixes a single typo or updates one command flag inside a longer paragraph.</p>
+<p>Finally, treat your repository's <code>README.md</code> like a landing page: open with a one-sentence description of what the project solves, follow immediately with a copy-paste quickstart command and expected output, and link out to deeper guides in a <code>/docs</code> folder rather than cramming a 4,000-word manual into one file. Adding a short Troubleshooting section at the bottom with exact error messages and fixes saves contributors from opening duplicate issues for common setup mistakes. Preview the final rendered Markdown in your repository or static site dev server before merging so broken tables or unclosed code fences never reach readers. A quick visual pass also confirms that relative image paths and anchor links resolve properly.</p>
 
 <div class="faq-section">
   <h2>Frequently Asked Questions</h2>
@@ -1219,6 +1261,18 @@ def greet(name):
       <span>What file extension does Markdown use?</span><span class="faq-icon">+</span>
     </button>
     <div class="faq-answer"><p>Standard Markdown files use .md or .markdown.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>How do I create a table of contents that jumps to Markdown headings?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>GitHub and most static site generators automatically turn headings into lowercase, hyphenated anchor IDs. A heading like ## Quick Setup Guide becomes #quick-setup-guide, so you can link to it with [Quick Setup Guide](#quick-setup-guide).</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>How do I escape special characters like asterisks or brackets in Markdown?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>Place a backslash (\) directly before the character—for example \* or \[—or wrap the entire token in inline code backticks. Escaping is especially useful when writing literal math expressions, shell globs, or template placeholders.</p></div>
   </div>
 </div>
 

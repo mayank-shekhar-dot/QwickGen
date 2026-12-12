@@ -1121,52 +1121,69 @@ crossorigin="anonymous"></script>
 <h2>Step 4: Publish Real Projects and Tutorials</h2>
 <p>A portfolio with only a hero banner and three placeholder cards rarely stands out to recruiters or ad networks. Write short case studies explaining what problem each project solves, what bugs you fixed, and what you learned.</p>
 
+<h2>Step 5: DNS Records &amp; Custom <code>404.html</code> Setup</h2>
+<p>When pointing a custom apex domain (<code>example.com</code>) and its <code>www</code> subdomain to GitHub Pages, configure four <code>A</code> records at your DNS registrar alongside a <code>CNAME</code> record for <code>www</code>:</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;margin:16px 0 24px;"><code># Apex domain (@) A records pointing to GitHub Pages
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
 
-<h2>Step-by-Step Implementation Checklist for Building a Fast Portfolio Website on GitHub Pages</h2>
-<p>Applying building a fast portfolio website on github pages consistently in real projects comes down to a repeatable workflow. Instead of memorizing isolated rules, use the reference table and practical steps below whenever you build, review, or optimize a page.</p>
-<div style="overflow-x:auto;margin:20px 0;">
-<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
-  <thead style="background:#f1f5f9;text-align:left;"><tr><th>Stage</th><th>What to Check</th><th>Why It Matters</th></tr></thead>
+# www subdomain CNAME record
+www  -&gt;  your-username.github.io</code></pre>
+<p>Next, create a root <code>404.html</code> file that matches your site header and footer. When a visitor mistypes a URL, GitHub Pages automatically serves <code>404.html</code> with an HTTP 404 status code—giving them a clean link back to your projects instead of GitHub's default Octocat error page. If you are deploying a pure static site (not Jekyll), add an empty <code>.nojekyll</code> file at the root so GitHub Pages skips Jekyll processing and serves folders starting with underscores (like <code>_assets/</code>) without stripping them.</p>
+
+<h2>Recommended GitHub Pages Repository Layout</h2>
+<p>A predictable folder structure keeps relative links, canonicals, and deployment scripts easy to maintain as your portfolio grows:</p>
+<table style="width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:15px;">
+  <thead>
+    <tr style="background:#f8fafc;">
+      <th style="border:1px solid #e5e7eb;padding:10px 12px;text-align:left;">File / Folder</th>
+      <th style="border:1px solid #e5e7eb;padding:10px 12px;text-align:left;">Purpose</th>
+      <th style="border:1px solid #e5e7eb;padding:10px 12px;text-align:left;">Key Detail</th>
+    </tr>
+  </thead>
   <tbody>
-  <tr><td><strong>Planning &amp; Structure</strong></td><td>Define clear inputs, goals, and edge cases before writing code or content</td><td>Prevents rework and thin/duplicate output</td></tr>
-<tr><td><strong>Verification &amp; Testing</strong></td><td>Test with empty, invalid, and mobile/slow-network conditions</td><td>Catches silent bugs before users or crawlers hit them</td></tr>
-<tr><td><strong>Maintenance &amp; SEO</strong></td><td>Keep links, metadata, and documentation updated as tools evolve</td><td>Builds long-term reliability and search trust</td></tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;"><code>index.html</code></td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Homepage &amp; featured case studies</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Canonical set to <code>https://yourdomain.com/</code></td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;"><code>CNAME</code></td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Binds custom domain across pushes</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Single line, no <code>https://</code>, no trailing slash</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;"><code>.nojekyll</code></td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Disables Jekyll build step</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Speeds up deploys and prevents underscore filtering</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;"><code>404.html</code></td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Branded missing-page fallback</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Use absolute paths (<code>/css/style.css</code>) so nested 404s style cleanly</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;"><code>projects/</code></td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Detailed project write-ups</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Include architecture notes, live demo, and repo link</td>
+    </tr>
   </tbody>
 </table>
-</div>
 
-<h2>Practical Workflow: Applying This in 15 Minutes</h2>
-<p>Whether you are a student building a semester project, a solo creator growing a blog, or a developer shipping a web utility, following a structured 15-minute review habit prevents 90% of avoidable mistakes:</p>
-<ol>
-  <li>Audit your current setup first so you fix the highest-impact bottleneck rather than guessing.</li>
-  <li>Keep changes small, testable, and reversible—verify one page or module before rolling out site-wide.</li>
-  <li>Test on both desktop and mobile viewports (375px width) and check browser DevTools for console or network errors.</li>
-  <li>Document the final pattern in your project README or team checklist so future updates stay consistent.</li>
-</ol>
-<p>By combining clear structure, real-world testing, and honest documentation, your work becomes easier for both human readers and search engines to trust and recommend.</p>
-
-
-<h2>Real-World Troubleshooting &amp; Edge Cases for Building a Fast Portfolio Website on GitHub Pages</h2>
-<p>Reading a tutorial is easy when every input is clean and every environment matches the example. In real student projects, client websites, and production workflows, bugs almost always appear at the boundaries: empty inputs, slow mobile connections, unexpected character encoding, or mismatched versions. Knowing how to diagnose those edge cases systematically saves hours of trial-and-error.</p>
-
-<h3>1. Isolating the Root Cause Quickly</h3>
-<p>Whenever something behaves differently from what you expected, resist the urge to change three settings at once. Change one variable, test immediately, and observe the exact output in your terminal, browser DevTools, or database console. Keeping a small, reproducible test case makes it obvious whether the issue comes from your syntax, your data format, or an external service.</p>
-
-<h3>2. Designing for Mobile, Low-Bandwidth, and Accessibility</h3>
-<p>More than half of everyday readers and students open guides and web tools on mobile devices. Clean semantic headings, readable font sizes, lightweight compressed images, and keyboard-accessible controls ensure your work remains fast and usable everywhere—not just on a wide desktop monitor.</p>
-
-<h3>3. Maintaining Long-Term Quality &amp; Search Visibility</h3>
-<p>Search engines and human readers reward pages that stay accurate over time. Whenever you update a workflow, revisit your page title, meta description, internal links, and examples so nothing points to deprecated commands or outdated screenshots. Consistent internal linking between related tutorials and interactive utilities helps visitors discover the next logical step without leaving your site.</p>
-
-<h2>Complete Internal Learning Path (Related Guides &amp; Tools)</h2>
-<p>To get the most out of <strong>Building a Fast Portfolio Website on GitHub Pages</strong>, combine this guide with our step-by-step companion resources across QuickGenAI:</p>
+<h2>GitHub Pages Pitfalls That Catch Developers Out</h2>
 <ul>
-  <li><a href="https://quickgenai.in/blog">Browse All Curated Guides on QuickGenAI Blog</a> — explore our full library of coding, SEO, and AI literacy tutorials.</li>
-  <li><a href="https://quickgenai.in/technical-seo-checklist-for-new-websites">Technical SEO Checklist for New Websites</a> — audit canonicals, sitemaps, robots.txt, and indexation cleanly.</li>
-  <li><a href="https://quickgenai.in/how-to-debug-python-errors-step-by-step">How to Debug Python Errors Step by Step</a> — read tracebacks from bottom to top and isolate bugs fast.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-explainer">QuickGenAI Code Explainer Tool</a> — paste any unfamiliar snippet for a plain-English breakdown.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-debugger">QuickGenAI Code Debugger Tool</a> — inspect error messages and review safer fixes before committing.</li>
+  <li><strong>Forgetting that public repos expose your entire source history:</strong> Never hardcode API keys, private contact webhooks, or draft notes in a GitHub Pages repository—even if you delete them in a later commit, they remain visible in Git history.</li>
+  <li><strong>Using relative asset paths inside <code>404.html</code>:</strong> If someone visits <code>/projects/broken-link</code>, a relative <code>href="style.css"</code> resolves to <code>/projects/style.css</code> and breaks your page styling. Always use root-relative paths (<code>/style.css</code>) or full HTTPS URLs in <code>404.html</code>.</li>
+  <li><strong>Deploying a Single-Page App (React/Vue) without hash or 404 routing:</strong> Refreshing a client-side route like <code>/projects/weather-app</code> on GitHub Pages returns a 404 from the server unless you pre-render static HTML files for each route (using Astro, Eleventy, or Next.js static export).</li>
+  <li><strong>Leaving the <code>CNAME</code> file out of your build output:</strong> If you deploy from a <code>dist/</code> folder via GitHub Actions, make sure your workflow copies <code>CNAME</code> into <code>dist/</code>—otherwise every deploy resets your custom domain setting.</li>
 </ul>
+
+<h2>Automating Pre-Deploy Checks With GitHub Actions</h2>
+<p>Even on a pure HTML/CSS portfolio, a tiny GitHub Actions workflow can catch broken internal links, missing <code>alt</code> attributes, or accidentally unescaped characters before your site goes live. Drop a workflow file at <code>.github/workflows/deploy.yml</code> that runs an HTML validator or link checker on every push to <code>main</code>, then deploys your clean static directory using <code>actions/deploy-pages</code>.</p>
+<p>Using the Actions deployment mode also means you do not have to commit compiled CSS or minified assets back into your source branch—your source stays tidy, and every pull request gets an automated sanity check before visitors ever see it.</p>
+<p>Once your portfolio is live, verify three final details in production: run PageSpeed Insights on your homepage and one case-study page to confirm your Core Web Vitals are green, submit your <code>sitemap.xml</code> in Google Search Console, and test your custom domain both with and without <code>www</code> to verify that HTTP requests redirect cleanly to HTTPS in a single hop.</p>
 
 <div class="faq-section">
   <h2>Frequently Asked Questions</h2>
@@ -1187,6 +1204,18 @@ crossorigin="anonymous"></script>
       <span>How long does GitHub Pages take to update after git push?</span><span class="faq-icon">+</span>
     </button>
     <div class="faq-answer"><p>Most deployments go live within 30 to 90 seconds after pushing to your configured branch.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>How do I add a working contact form on a static GitHub Pages site?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>Since GitHub Pages has no server-side runtime, point your HTML form's action attribute to a static-friendly form endpoint like Formspree, Web3Forms, or a lightweight Cloudflare Worker that forwards submissions to your email securely.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>Should I use username.github.io or a project repository for my portfolio?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>Use username.github.io so your site serves from the root path (/) instead of a /repo-name/ subfolder. Serving from root prevents broken absolute image paths and keeps your URLs clean if you later attach a custom domain.</p></div>
   </div>
 </div>
 

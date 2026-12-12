@@ -1144,7 +1144,7 @@ crossorigin="anonymous"></script>
 </ul>
 
 <h2>30-Minute Problem Review Template</h2>
-<p>Here is a concrete, minimal example you can test and adapt right away:</p>
+<p>Follow this four-step timed breakdown on every practice problem so you build interview pacing from week one:</p>
 <pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;"><code>1. Understand constraints &amp; edge cases (5 min)
 2. State brute-force approach + complexity (5 min)
 3. Optimize &amp; code cleanly (15 min)
@@ -1156,53 +1156,111 @@ crossorigin="anonymous"></script>
   <li>Ignoring time and space complexity analysis until the day before the interview.</li>
   <li>Neglecting your own projects—interviewers love asking why you chose a specific database or fix.</li>
 </ol>
-<p>Want to speed up your workflow further? Pair this guide with our free <a href="https://quickgenai.in/ai-tools/code-explainer">Code Explainer</a> or <a href="https://quickgenai.in/ai-tools/code-debugger">Code Debugger</a>.</p>
+<p>When you hit a tricky recursion or pointer bug during your 90-day sprint, paste your failing snippet into our <a href="https://quickgenai.in/ai-tools/code-explainer">Code Explainer</a> or <a href="https://quickgenai.in/ai-tools/code-debugger">Code Debugger</a> to trace the exact state transition.</p>
 
+<h2>Behavioral Prep: Turning Two Projects Into Six STAR Stories</h2>
+<p>Many candidates treat behavioral questions as an afterthought and get rejected despite passing the coding round. You do not need ten different internships to answer behavioral prompts well—two solid projects can cover six core themes if you map them ahead of time:</p>
+<ul>
+  <li><strong>Debugging under pressure:</strong> A production or demo-day bug, how you isolated the root cause with logs or bisecting, and what guardrails you added afterward.</li>
+  <li><strong>Technical disagreement:</strong> Choosing SQL vs. NoSQL, or REST vs. WebSockets, how you benchmarked both options, and how your team reached consensus.</li>
+  <li><strong>Scope cut &amp; deadline trade-off:</strong> What feature you intentionally deferred to ship a reliable v1 on time, and how you communicated that trade-off.</li>
+  <li><strong>Receiving tough feedback:</strong> A code review or architecture critique that forced a refactor, and what measurable improvement came out of it.</li>
+</ul>
+<p>Keep each STAR story under 90 seconds and end with one concrete metric—such as cutting query latency from 420 ms to 65 ms or reducing test flakiness across 40 CI runs.</p>
 
-<h2>Step-by-Step Implementation Checklist for How to Prepare for Coding Interviews in 90 Days</h2>
-<p>Applying how to prepare for coding interviews in 90 days consistently in real projects comes down to a repeatable workflow. Instead of memorizing isolated rules, use the reference table and practical steps below whenever you build, review, or optimize a page.</p>
-<div style="overflow-x:auto;margin:20px 0;">
-<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
-  <thead style="background:#f1f5f9;text-align:left;"><tr><th>Stage</th><th>What to Check</th><th>Why It Matters</th></tr></thead>
+<h2>12-Week Coding Interview Roadmap</h2>
+<p>Instead of picking random "Top 100" problems, structure your 90 days into six two-week sprints so each pattern builds on the previous one:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Sprint</th>
+      <th>Core Patterns &amp; Topics</th>
+      <th>Problem Target</th>
+      <th>Weekly Time Split</th>
+      <th>Exit Milestone</th>
+    </tr>
+  </thead>
   <tbody>
-  <tr><td><strong>Planning &amp; Structure</strong></td><td>Define clear inputs, goals, and edge cases before writing code or content</td><td>Prevents rework and thin/duplicate output</td></tr>
-<tr><td><strong>Verification &amp; Testing</strong></td><td>Test with empty, invalid, and mobile/slow-network conditions</td><td>Catches silent bugs before users or crawlers hit them</td></tr>
-<tr><td><strong>Maintenance &amp; SEO</strong></td><td>Keep links, metadata, and documentation updated as tools evolve</td><td>Builds long-term reliability and search trust</td></tr>
+    <tr>
+      <td>Weeks 1–2</td>
+      <td>Arrays, Hash Maps, Two Pointers, String Parsing</td>
+      <td>20–24 problems</td>
+      <td>80% DSA / 20% Big-O drills</td>
+      <td>Solve easy/medium array problems in &lt; 20 min</td>
+    </tr>
+    <tr>
+      <td>Weeks 3–4</td>
+      <td>Sliding Window, Monotonic Stack, Linked Lists</td>
+      <td>20–24 problems</td>
+      <td>75% DSA / 25% project cleanup</td>
+      <td>Write pointer swaps without off-by-one bugs</td>
+    </tr>
+    <tr>
+      <td>Weeks 5–6</td>
+      <td>Binary Trees, BSTs, BFS/DFS on Grids &amp; Graphs</td>
+      <td>22–26 problems</td>
+      <td>70% DSA / 30% portfolio project</td>
+      <td>Implement iterative &amp; recursive traversals cold</td>
+    </tr>
+    <tr>
+      <td>Weeks 7–8</td>
+      <td>Binary Search on Answer, Heaps, Intervals, SQL Joins</td>
+      <td>20–24 problems</td>
+      <td>65% DSA / 35% SQL &amp; APIs</td>
+      <td>Recognize monotonic search spaces immediately</td>
+    </tr>
+    <tr>
+      <td>Weeks 9–10</td>
+      <td>Backtracking, 1D/2D Dynamic Programming, Tries</td>
+      <td>18–22 problems</td>
+      <td>70% DSA / 30% system basics</td>
+      <td>Convert top-down memoization to bottom-up DP</td>
+    </tr>
+    <tr>
+      <td>Weeks 11–12</td>
+      <td>Timed 45-Min Mocks, Weak-Pattern Review, STAR Stories</td>
+      <td>12–16 mock rounds</td>
+      <td>50% mocks / 50% review + behavioral</td>
+      <td>Explain brute force to optimal while coding</td>
+    </tr>
   </tbody>
 </table>
-</div>
 
-<h2>Practical Workflow: Applying This in 15 Minutes</h2>
-<p>Whether you are a student building a semester project, a solo creator growing a blog, or a developer shipping a web utility, following a structured 15-minute review habit prevents 90% of avoidable mistakes:</p>
-<ol>
-  <li>Audit your current setup first so you fix the highest-impact bottleneck rather than guessing.</li>
-  <li>Keep changes small, testable, and reversible—verify one page or module before rolling out site-wide.</li>
-  <li>Test on both desktop and mobile viewports (375px width) and check browser DevTools for console or network errors.</li>
-  <li>Document the final pattern in your project README or team checklist so future updates stay consistent.</li>
-</ol>
-<p>By combining clear structure, real-world testing, and honest documentation, your work becomes easier for both human readers and search engines to trust and recommend.</p>
+<h2>How to Narrate Brute Force to Optimal Code</h2>
+<p>Interviewers evaluate how you think under constraints, not just whether your final code passes hidden tests. Practice verbalizing the exact transition from a slow baseline to an optimal pattern. Consider the classic <em>Subarray Sum Equals K</em> problem:</p>
+<pre><code># Step 1: State the O(n^2) brute-force baseline out loud
+def count_subarrays_brute(nums, k):
+    count = 0
+    for i in range(len(nums)):
+        total = 0
+        for j in range(i, len(nums)):
+            total += nums[j]
+            if total == k:
+                count += 1
+    return count
 
+# Step 2: Transition — "Instead of recomputing sums from i to j,
+# if prefix_sum - k appeared earlier, those subarrays sum to k."
+def count_subarrays_optimal(nums, k):
+    prefix_counts = {0: 1}  # Handles subarrays starting at index 0
+    running_sum = 0
+    count = 0
+    for num in nums:
+        running_sum += num
+        count += prefix_counts.get(running_sum - k, 0)
+        prefix_counts[running_sum] = prefix_counts.get(running_sum, 0) + 1
+    return count  # Time: O(n), Space: O(n)</code></pre>
+<p>Notice the <code>{0: 1}</code> seed in <code>prefix_counts</code>. Explaining <em>why</em> that base case is needed before writing the loop shows real command of the invariant.</p>
 
-<h2>Real-World Troubleshooting &amp; Edge Cases for How to Prepare for Coding Interviews in 90 Days</h2>
-<p>Reading a tutorial is easy when every input is clean and every environment matches the example. In real student projects, client websites, and production workflows, bugs almost always appear at the boundaries: empty inputs, slow mobile connections, unexpected character encoding, or mismatched versions. Knowing how to diagnose those edge cases systematically saves hours of trial-and-error.</p>
+<h2>Spaced-Repetition Bug Log</h2>
+<p>Solving a problem once and never revisiting it guarantees you will forget it in three weeks. Maintain a lightweight Markdown or spreadsheet log with four columns: <strong>Problem &amp; Pattern</strong>, <strong>Where I Got Stuck</strong>, <strong>Key Invariant</strong>, and <strong>Next Re-solve Date</strong>. Any problem that required hints gets scheduled for a cold re-solve 3 days later and again 14 days later. If you can write it cleanly in 15 minutes on Day 14 without checking your old submission, retire it from the queue.</p>
 
-<h3>1. Isolating the Root Cause Quickly</h3>
-<p>Whenever something behaves differently from what you expected, resist the urge to change three settings at once. Change one variable, test immediately, and observe the exact output in your terminal, browser DevTools, or database console. Keeping a small, reproducible test case makes it obvious whether the issue comes from your syntax, your data format, or an external service.</p>
-
-<h3>2. Designing for Mobile, Low-Bandwidth, and Accessibility</h3>
-<p>More than half of everyday readers and students open guides and web tools on mobile devices. Clean semantic headings, readable font sizes, lightweight compressed images, and keyboard-accessible controls ensure your work remains fast and usable everywhere—not just on a wide desktop monitor.</p>
-
-<h3>3. Maintaining Long-Term Quality &amp; Search Visibility</h3>
-<p>Search engines and human readers reward pages that stay accurate over time. Whenever you update a workflow, revisit your page title, meta description, internal links, and examples so nothing points to deprecated commands or outdated screenshots. Consistent internal linking between related tutorials and interactive utilities helps visitors discover the next logical step without leaving your site.</p>
-
-<h2>Complete Internal Learning Path (Related Guides &amp; Tools)</h2>
-<p>To get the most out of <strong>How to Prepare for Coding Interviews in 90 Days</strong>, combine this guide with our step-by-step companion resources across QuickGenAI:</p>
+<h2>Edge Cases That Trip Candidates in Live Rounds</h2>
 <ul>
-  <li><a href="https://quickgenai.in/blog">Browse All Curated Guides on QuickGenAI Blog</a> — explore our full library of coding, SEO, and AI literacy tutorials.</li>
-  <li><a href="https://quickgenai.in/technical-seo-checklist-for-new-websites">Technical SEO Checklist for New Websites</a> — audit canonicals, sitemaps, robots.txt, and indexation cleanly.</li>
-  <li><a href="https://quickgenai.in/how-to-debug-python-errors-step-by-step">How to Debug Python Errors Step by Step</a> — read tracebacks from bottom to top and isolate bugs fast.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-explainer">QuickGenAI Code Explainer Tool</a> — paste any unfamiliar snippet for a plain-English breakdown.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-debugger">QuickGenAI Code Debugger Tool</a> — inspect error messages and review safer fixes before committing.</li>
+  <li><strong>Binary search infinite loops:</strong> Using <code>while left &lt; right</code> with <code>left = mid</code> instead of <code>left = mid + 1</code> stalls forever on 2-element slices. Always dry-run on <code>[1, 2]</code>.</li>
+  <li><strong>Missing visited sets on cyclic graphs:</strong> Grid problems look like trees until a 4-directional neighbor points back to an already-queued cell, causing a stack overflow or TLE.</li>
+  <li><strong>Integer overflow in C++/Java:</strong> Computing <code>(left + right) / 2</code> or multiplying two <code>10^5</code> values inside a 32-bit <code>int</code> silently wraps negative; use <code>long</code> or <code>left + (right - left) / 2</code>.</li>
+  <li><strong>Silent coding for 10 minutes:</strong> If you stay quiet while stuck, the interviewer cannot tell whether you are thinking or lost. Narrate your trade-offs every 60–90 seconds so they can nudge you away from dead ends.</li>
 </ul>
 
 <div class="faq-section">
@@ -1218,6 +1276,18 @@ crossorigin="anonymous"></script>
       <span>How many problems are enough?</span><span class="faq-icon">+</span>
     </button>
     <div class="faq-answer"><p>120–150 well-understood problems across core patterns beat 500 memorized solutions.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>What should I do if I miss three days of my 90-day schedule?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>Never try to binge 10 problems in one weekend to catch up—that causes burnout and zero retention. Simply resume on the current sprint's core pattern and trim low-priority bonus problems from that week.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>How much system design should a student or junior candidate study?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>For internships and entry-level roles, you rarely get full distributed-systems rounds, but you should comfortably explain REST API design, database indexing, caching trade-offs, and how your own portfolio project handles scale and errors.</p></div>
   </div>
 </div>
 

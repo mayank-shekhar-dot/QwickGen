@@ -64,7 +64,7 @@
     "https://quickgenai.in/images/ai-agents-in-production-system-idp-workflow.jpeg"
   ],
   "datePublished": "2026-03-28",
-  "dateModified": "2026-03-28",
+  "dateModified": "2026-12-06",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://quickgenai.in/rest-api-basics-http-methods-status-codes"
@@ -1132,6 +1132,7 @@ crossorigin="anonymous"></script>
   <main>
     <article>
 <figure style="margin:0 0 24px;"><img src="https://quickgenai.in/images/ai-agents-in-production-system-idp-workflow.jpeg" alt="REST API Basics: HTTP Methods &amp; Status Codes Explained" loading="lazy" width="1200" height="675" style="width:100%;height:auto;border-radius:12px;"></figure>
+<p><strong>Last updated:</strong> December 2026</p>
 <h2>Why This Matters in Real Projects</h2>
 <p>Almost every modern web app—from weather widgets to AI chat tools—talks to a backend over HTTP REST endpoints.</p>
 
@@ -1145,7 +1146,7 @@ crossorigin="anonymous"></script>
 </ul>
 
 <h2>Status Codes You Must Recognize</h2>
-<p>Here is a concrete, minimal example you can test and adapt right away:</p>
+<p>Keep this quick status-code map in mind whenever you inspect an API response in your browser or terminal:</p>
 <pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;"><code>200 OK          -> Request succeeded
 201 Created     -> New record saved
 400 Bad Request -> Missing or invalid input
@@ -1176,38 +1177,75 @@ crossorigin="anonymous"></script>
 </table>
 </div>
 
-<h2>Practical Workflow: Applying This in 15 Minutes</h2>
-<p>Whether you are a student building a semester project, a solo creator growing a blog, or a developer shipping a web utility, following a structured 15-minute review habit prevents 90% of avoidable mistakes:</p>
-<ol>
-  <li>Use plural nouns in endpoints (<code>/users</code>, <code>/orders</code>) rather than verbs like <code>/getAllUsers</code>.</li>
-  <li>Return structured JSON errors such as <code>{"error": "Invalid email", "field": "email"}</code> for 400 responses.</li>
-  <li>Always set explicit request timeouts on client fetch calls so slow third-party APIs do not hang your UI indefinitely.</li>
-  <li>Use pagination query parameters (<code>?page=1&amp;limit=20</code>) on list endpoints to prevent huge responses.</li>
-</ol>
-<p>By combining clear structure, real-world testing, and honest documentation, your work becomes easier for both human readers and search engines to trust and recommend.</p>
+<h2>HTTP Status Code Decision Guide: 2xx, 4xx, and 5xx</h2>
+<p>Returning <code>200 OK</code> with <code>{"error": "User not found"}</code> inside the JSON body is one of the most frustrating habits in beginner backends. Browsers, mobile SDKs, and API gateways rely on the numeric HTTP status code to decide whether to cache a response, retry a request, or redirect a user to login. Use this decision table when building or debugging endpoints:</p>
+<div style="overflow-x:auto;margin:20px 0;">
+<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
+  <thead style="background:#f1f5f9;text-align:left;">
+    <tr>
+      <th style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Status Code</th>
+      <th style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Exact Meaning</th>
+      <th style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">When to Return It</th>
+      <th style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Client Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><strong>201 Created</strong></td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">New resource persisted</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">After <code>POST</code> inserts a DB row</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Read new ID / <code>Location</code> header</td>
+    </tr>
+    <tr>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><strong>204 No Content</strong></td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Succeeded with empty body</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">After <code>DELETE</code> removes a record</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Do not call <code>res.json()</code></td>
+    </tr>
+    <tr>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><strong>409 Conflict</strong></td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">State clash on server</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Email already registered or stale version</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Prompt user to change input or refresh</td>
+    </tr>
+    <tr>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><strong>422 Unprocessable Entity</strong></td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Valid JSON, failed field rules</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Negative price or invalid email format</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Highlight field-level errors in UI</td>
+    </tr>
+    <tr>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><strong>429 Too Many Requests</strong></td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Rate limit exceeded</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Burst traffic hits API quota</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Wait for <code>Retry-After</code> seconds</td>
+    </tr>
+    <tr>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><strong>503 Service Unavailable</strong></td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Temporary overload or maintenance</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Database pool exhausted or downstream timeout</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Retry with exponential backoff</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
+<h2>Testing Endpoints From Your Terminal With <code>curl</code></h2>
+<p>Before wiring up React or Flutter, verify your API contract directly from the terminal. Sending a <code>POST</code> request with <code>curl -i</code> prints both the response headers and the JSON body so you can confirm <code>Content-Type</code> and status codes immediately:</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;"><code>curl -i -X POST https://api.example.com/v1/tasks   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_TOKEN"   -d '{"title": "Write unit tests", "priority": "high"}'</code></pre>
+<p>If your server returns <code>415 Unsupported Media Type</code> or an empty request body, you likely forgot the <code>Content-Type: application/json</code> header. Note that <code>204 No Content</code> responses have an empty body—calling <code>response.json()</code> on a <code>204</code> in JavaScript will throw a <code>SyntaxError: Unexpected end of JSON input</code>, so always check <code>if (res.status === 204) return null;</code> first.</p>
 
-<h2>Real-World Troubleshooting &amp; Edge Cases for REST API Basics</h2>
-<p>Reading a tutorial is easy when every input is clean and every environment matches the example. In real student projects, client websites, and production workflows, bugs almost always appear at the boundaries: empty inputs, slow mobile connections, unexpected character encoding, or mismatched versions. Knowing how to diagnose those edge cases systematically saves hours of trial-and-error.</p>
+<h2>Pagination, Filtering, and Idempotency Keys</h2>
+<p>Real-world collections grow past 10,000 rows quickly. Never return an unbounded array from <code>GET /api/v1/orders</code>. Support query parameters like <code>?limit=25&amp;cursor=ord_981</code> (or <code>?page=2&amp;limit=25</code> for smaller datasets) and return metadata alongside the items array. For payment or order-creation <code>POST</code> endpoints, accept an <code>Idempotency-Key</code> header (a client-generated UUID). If a user's mobile connection drops mid-request and the app retries the exact same <code>POST</code>, the server recognizes the key and returns the original <code>201</code> result instead of charging the card twice.</p>
 
-<h3>1. Isolating the Root Cause Quickly</h3>
-<p>Whenever something behaves differently from what you expected, resist the urge to change three settings at once. Change one variable, test immediately, and observe the exact output in your terminal, browser DevTools, or database console. Keeping a small, reproducible test case makes it obvious whether the issue comes from your syntax, your data format, or an external service.</p>
+<h2>Authentication Headers vs. API Keys in Query Strings</h2>
+<p>Beginner tutorials sometimes put API keys directly in the URL, like <code>/api/weather?key=secret123</code>. Avoid that pattern in real applications: full URLs—including query parameters—get recorded in browser history, proxy logs, server access logs, and analytics tools. Instead, send credentials in the <code>Authorization: Bearer &lt;token&gt;</code> header over HTTPS, or use an <code>HttpOnly</code> session cookie for browser-based dashboards so client-side JavaScript cannot accidentally leak the token.</p>
 
-<h3>2. Designing for Mobile, Low-Bandwidth, and Accessibility</h3>
-<p>More than half of everyday readers and students open guides and web tools on mobile devices. Clean semantic headings, readable font sizes, lightweight compressed images, and keyboard-accessible controls ensure your work remains fast and usable everywhere—not just on a wide desktop monitor.</p>
+<h2>Handling CORS Errors During Local Development</h2>
+<p>When your frontend runs on <code>http://localhost:3000</code> and your backend API runs on <code>http://localhost:8000</code>, the browser treats them as two different origins. If your backend does not return an <code>Access-Control-Allow-Origin</code> header matching the frontend origin, the browser blocks your JavaScript from reading the response—even if the server returned <code>200 OK</code>. Fix this on the backend by configuring CORS middleware for your exact local port during development and your production domain before launch, rather than using wildcard <code>*</code> on authenticated routes.</p>
 
-<h3>3. Maintaining Long-Term Quality &amp; Search Visibility</h3>
-<p>Search engines and human readers reward pages that stay accurate over time. Whenever you update a workflow, revisit your page title, meta description, internal links, and examples so nothing points to deprecated commands or outdated screenshots. Consistent internal linking between related tutorials and interactive utilities helps visitors discover the next logical step without leaving your site.</p>
-
-<h2>Complete Internal Learning Path (Related Guides &amp; Tools)</h2>
-<p>To get the most out of <strong>REST API Basics</strong>, combine this guide with our step-by-step companion resources across QuickGenAI:</p>
-<ul>
-  <li><a href="https://quickgenai.in/blog">Browse All Curated Guides on QuickGenAI Blog</a> — explore our full library of coding, SEO, and AI literacy tutorials.</li>
-  <li><a href="https://quickgenai.in/technical-seo-checklist-for-new-websites">Technical SEO Checklist for New Websites</a> — audit canonicals, sitemaps, robots.txt, and indexation cleanly.</li>
-  <li><a href="https://quickgenai.in/how-to-debug-python-errors-step-by-step">How to Debug Python Errors Step by Step</a> — read tracebacks from bottom to top and isolate bugs fast.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-explainer">QuickGenAI Code Explainer Tool</a> — paste any unfamiliar snippet for a plain-English breakdown.</li>
-  <li><a href="https://quickgenai.in/ai-tools/code-debugger">QuickGenAI Code Debugger Tool</a> — inspect error messages and review safer fixes before committing.</li>
-</ul>
+<h2>Versioning Your API Without Breaking Existing Clients</h2>
+<p>Once mobile apps or third-party integrations depend on your endpoints, renaming a JSON key or changing a field's type from string to integer can crash live clients. Prefix routes with a major version like <code>/api/v1/orders</code> from day one. Additive changes—such as adding a new optional field to a response—are backward-compatible and do not require a new version, while breaking changes belong under <code>/api/v2/</code> with a clear deprecation date.</p>
 
 <div class="faq-section">
   <h2>Frequently Asked Questions</h2>
@@ -1222,6 +1260,19 @@ crossorigin="anonymous"></script>
       <span>Why does my browser send an OPTIONS request before POST?</span><span class="faq-icon">+</span>
     </button>
     <div class="faq-answer"><p>That is a CORS preflight check sent automatically by browsers before cross-origin JSON requests.</p></div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>Should I use PUT or PATCH when updating a user profile?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>Use <code>PATCH</code> when the client sends only the changed fields, such as updating a display name without resending the email or bio. Reserve <code>PUT</code> for replacing the entire resource representation, where omitted fields are reset to their defaults or null.</p></div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-question" type="button">
+      <span>Why should GET requests never change database state?</span><span class="faq-icon">+</span>
+    </button>
+    <div class="faq-answer"><p>Browsers, CDNs, and link-prefetchers assume <code>GET</code> requests are safe and repeatable. If a <code>GET /unsubscribe</code> or <code>GET /delete-item</code> link modifies data, an email security scanner or browser preload can accidentally trigger it without the user clicking anything.</p></div>
   </div>
 </div>
 
