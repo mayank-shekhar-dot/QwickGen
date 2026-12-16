@@ -1133,26 +1133,24 @@ crossorigin="anonymous"></script>
     <article>
 <figure style="margin:0 0 24px;"><img src="https://quickgenai.in/images/ai-agents-in-production-system-ai-idp-together.jpeg" alt="Git and GitHub Workflow for Students: Branches, Commits, and Pull Requests" loading="lazy" width="1200" height="675" style="width:100%;height:auto;border-radius:12px;"></figure>
 <p><strong>Last updated:</strong> December 2026</p>
-<h2>Why Every Student Project Needs a Clean Git Workflow</h2>
-<p>Keeping folders named <code>project_final</code>, <code>project_final_v2</code>, and <code>project_submit</code> on your desktop works until one edit breaks everything an hour before submission. Git gives you a complete, reversible timeline of your code, and GitHub lets teammates collaborate without overwriting each other's files.</p>
+<h2>Stop Naming Folders <code>project_final_v3</code></h2>
+<p>We've all seen it: a desktop littered with <code>capstone_final</code>, <code>capstone_final_REALLY_FINAL</code>, and <code>capstone_submit</code>. That system holds together right up until someone deletes a helper function two hours before the deadline and nobody remembers what changed.</p>
+<p>Git gives you an undo button for your entire project history. GitHub puts that history online so teammates can build separate features at the same time without overwriting each other's files.</p>
 
-<h2>The 5-Step Daily Git Workflow</h2>
-<ol>
-  <li><strong>Sync first:</strong> Run <code>git pull origin main</code> before starting new work so your local copy matches the latest repository state.</li>
-  <li><strong>Create a branch:</strong> Never code risky experiments directly on <code>main</code>. Run <code>git checkout -b fix-login-form</code> to isolate your changes.</li>
-  <li><strong>Review before committing:</strong> Use <code>git status</code> and <code>git diff</code> to confirm you are not committing temporary logs, API keys, or <code>node_modules</code>.</li>
-  <li><strong>Write clear commit messages:</strong> Describe <em>what</em> changed and <em>why</em> (for example, <code>Fix mobile navbar overlap on iPhone SE</code> instead of <code>update</code>).</li>
-  <li><strong>Push &amp; open a Pull Request:</strong> Push your branch with <code>git push -u origin fix-login-form</code> and open a Pull Request on GitHub so teammates—or your future self—can review the diff.</li>
-</ol>
+<h2>A Five-Step Daily Loop That Prevents Chaos</h2>
+<p>Before you touch a single line of code, sync your local copy with <code>git pull origin main</code>. Skipping that step is how you spend your evening untangling avoidable conflicts.</p>
+<p>Next, get off the <code>main</code> branch. Run <code>git switch -c fix-login-form</code> (or <code>git checkout -b fix-login-form</code>) so your experiment lives in its own sandbox. While you work, run <code>git status</code> and <code>git diff</code> before staging anything—that ten-second check catches stray debug logs, database dumps, and <code>node_modules</code> before they enter your history.</p>
+<p>Write commit messages that tell your future self what actually happened. Nobody can debug a repo full of commits labeled <code>update</code> or <code>stuff</code>; write <code>Fix mobile navbar overlap on narrow screens</code> instead. When the feature works, push with <code>git push -u origin fix-login-form</code> and open a Pull Request so someone else can eyeball the diff before it hits <code>main</code>.</p>
 
-<h2>Never Commit Secrets or Passwords</h2>
-<p>One of the most common student mistakes is pushing a <code>.env</code> file containing an OpenAI, Gemini, or database key to a public GitHub repository. Always add <code>.env</code>, <code>__pycache__/</code>, and <code>node_modules/</code> to your <code>.gitignore</code> file before your very first commit.</p>
+<h2>Keep API Keys Out of Your Commit History</h2>
+<p>Students leak OpenAI, Gemini, and database keys to public GitHub repos every week. Even if you delete the <code>.env</code> file in your next commit, the secret stays baked into the earlier commit forever. Bots scrape public GitHub pushes in seconds.</p>
+<p>Create a <code>.gitignore</code> file before your very first commit and list <code>.env</code>, <code>__pycache__/</code>, <code>node_modules/</code>, and OS clutter like <code>.DS_Store</code> and <code>Thumbs.db</code>. If you already committed a secret by mistake, run <code>git rm --cached .env</code>, commit the removal, and rotate the key immediately. Assume any key pushed publicly for ten seconds is burned.</p>
 
-<h2>How to Fix a Merge Conflict Without Panicking</h2>
-<p>When two people edit the same lines in a file, Git pauses the merge and marks the file with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Open the file, keep the exact code you want, remove the marker lines, save, and run <code>git add</code> followed by <code>git commit</code>.</p>
+<h2>Handling Merge Conflicts Without Panicking</h2>
+<p>When two teammates edit the same lines of the same file, Git pauses and asks you to pick a winner. It marks the file with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Don't panic and re-clone the repo. Open the file in your editor, keep the code you want, delete the marker lines completely, save, and finish with <code>git add</code> and <code>git commit</code>.</p>
 
-<h2>Syncing a Stale Feature Branch With <code>main</code> Before Merging</h2>
-<p>Suppose you branched off <code>main</code> on Monday to build a user profile page, and by Thursday a teammate has merged three pull requests into <code>main</code>. If you try to open a pull request now, GitHub may warn that your branch is out of date or has conflicts. Instead of deleting your branch or copying files manually, update <code>main</code> locally and merge it into your feature branch:</p>
+<h2>Updating a Stale Feature Branch Before You Merge</h2>
+<p>Say you branched off <code>main</code> on Monday to build a profile page, and by Thursday a teammate merged three pull requests into <code>main</code>. GitHub warns that your branch is behind. Instead of copying files by hand, pull the latest <code>main</code> locally and merge it into your branch:</p>
 <pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;"><code>git switch main
 git pull origin main
 git switch feature/profile-page
@@ -1161,63 +1159,66 @@ git merge main
 git add .
 git commit -m "Merge latest main into feature/profile-page"
 git push</code></pre>
-<p>Merging <code>main</code> into your branch keeps your commit history intact and avoids force-pushing. When you work on a shared team branch, never run <code>git push --force</code>—if you must rewrite a solo branch after a rebase, use <code>git push --force-with-lease</code> so Git refuses to overwrite a teammate's new commits.</p>
+<p>Merging <code>main</code> forward preserves shared history without rewriting commits. On a team branch, never run <code>git push --force</code>; if you genuinely need to force-push a solo branch after a rebase, use <code>git push --force-with-lease</code> so Git refuses to clobber new commits on the remote.</p>
 
-<h2>Git Recovery Commands Every Student Should Know</h2>
-<p>Panic happens when code disappears or ends up on the wrong branch. Keep this recovery table bookmarked before your next hackathon or group submission:</p>
+<h2>Five Recovery Commands for When Things Go Sideways</h2>
+<p>Code rarely vanishes in Git, even when it feels like it did. Keep these recovery commands handy for hackathons and group projects:</p>
 <div style="overflow-x:auto;margin:20px 0;">
 <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;">
   <thead style="background:#f1f5f9;text-align:left;">
     <tr>
-      <th style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Mistake</th>
-      <th style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Exact Command</th>
-      <th style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">What It Does</th>
-      <th style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Safe for Pushed Commits?</th>
+      <th style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">What Happened</th>
+      <th style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Command</th>
+      <th style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Result</th>
+      <th style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Safe After Push?</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Staged the wrong file (e.g., <code>.env</code>)</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Staged <code>.env</code> by mistake</td>
       <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><code>git restore --staged .env</code></td>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Unstages file without deleting edits</td>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Yes (not committed yet)</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Unstages file without deleting local edits</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Yes (uncommitted)</td>
     </tr>
     <tr>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Started coding on <code>main</code> by accident</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Edited directly on <code>main</code></td>
       <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><code>git switch -c fix/new-branch</code></td>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Moves uncommitted changes to a new branch</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Carries uncommitted edits onto a new branch</td>
       <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Yes</td>
     </tr>
     <tr>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Need to switch branches mid-edit</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Need to switch branches mid-task</td>
       <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><code>git stash push -m "wip nav"</code></td>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Saves dirty edits; restore with <code>git stash pop</code></td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Shelves dirty edits; restore with <code>git stash pop</code></td>
       <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Yes (local only)</td>
     </tr>
     <tr>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Need to undo a commit already on GitHub</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Need to undo a pushed commit</td>
       <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><code>git revert &lt;commit-hash&gt;</code></td>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Creates a new inverse commit</td>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Yes—never rewrites shared history</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Appends a new commit that reverses the change</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Yes—leaves history intact</td>
     </tr>
     <tr>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Accidentally ran <code>git reset --hard</code></td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Ran <code>git reset --hard</code> too fast</td>
       <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><code>git reflog</code> then <code>git reset --hard HEAD@{1}</code></td>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Finds lost commit hashes from the last 30+ days</td>
-      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Local recovery tool</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Finds lost commit pointers locally</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Local recovery only</td>
     </tr>
   </tbody>
 </table>
 </div>
 
-<h2>What to Put in <code>.gitignore</code> Before Your First Commit</h2>
-<p>Adding <code>.env</code> to <code>.gitignore</code> <em>after</em> you already committed it does not remove it from Git history—Git keeps tracking any file that was committed previously. If you already tracked a file by mistake, untrack it without deleting your local copy using <code>git rm --cached .env</code>, commit that removal, and immediately rotate any leaked API key (assume anything pushed to a public repo for even ten seconds is compromised). Also ignore OS clutter like <code>.DS_Store</code> and <code>Thumbs.db</code> so pull requests stay focused on real code changes.</p>
+<h2>Small Pull Requests and Syncing Forks</h2>
+<p>A 150-line pull request gets reviewed in five minutes. A 2,000-line PR sits untouched until everyone forgets what it does. Keep each PR focused on one fix, write two sentences explaining what changed and how you tested it, and drop in a screenshot whenever you touch HTML or CSS.</p>
+<p>If you forked an open-source repo or a class starter template, add the original repository once as an <code>upstream</code> remote (<code>git remote add upstream &lt;original-url&gt;</code>). Whenever you need new starter updates, run <code>git fetch upstream &amp;&amp; git merge upstream/main</code> before cutting a new branch.</p>
 
-<h2>Writing Pull Requests Teammates Enjoy Reviewing</h2>
-<p>Keep each pull request focused on one feature or bug fix—a 150-line PR gets reviewed in five minutes, while a 2,000-line PR sits untouched for days. Include a two-sentence summary of what changed, how you tested it locally, and a screenshot if you touched any HTML or CSS.</p>
-
-<h2>Keeping Forked Repositories Up to Date</h2>
-<p>For open-source contributions or class templates, you often fork a repository to your own GitHub account and clone that fork. Add the original repository once as an <code>upstream</code> remote (<code>git remote add upstream &lt;original-url&gt;</code>), then sync anytime with <code>git fetch upstream &amp;&amp; git merge upstream/main</code> before starting a new feature branch.</p>
+<h2>Sources &amp; Further Reading</h2>
+<ul>
+  <li><a href="https://git-scm.com/docs" target="_blank" rel="noopener noreferrer">Official Git Reference Manual (git-scm.com)</a></li>
+  <li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests" target="_blank" rel="noopener noreferrer">GitHub Docs: About Pull Requests (docs.github.com)</a></li>
+  <li><a href="https://docs.github.com/en/get-started/git-basics/ignoring-files" target="_blank" rel="noopener noreferrer">GitHub Docs: Ignoring Files With .gitignore (docs.github.com)</a></li>
+  <li><a href="https://git-scm.com/docs/git-reflog" target="_blank" rel="noopener noreferrer">Git Documentation: git-reflog Recovery (git-scm.com)</a></li>
+</ul>
 
 <div class="faq-section">
   <h2>Frequently Asked Questions</h2>
@@ -1225,32 +1226,31 @@ git push</code></pre>
     <button class="faq-question" type="button">
       <span>What is the difference between Git and GitHub?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Git is the local version-control tool installed on your computer that tracks file history; GitHub is the cloud platform that hosts Git repositories and adds pull requests, issues, and GitHub Pages.</p></div>
+    <div class="faq-answer"><p>Git is the version-control program running locally on your machine that tracks snapshots of your files. GitHub is the cloud host where you push those repositories to collaborate with pull requests, issues, and GitHub Pages.</p></div>
   </div>
   <div class="faq-item">
     <button class="faq-question" type="button">
       <span>How do I undo my last local commit without losing my code?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Run git reset --soft HEAD~1. This moves the branch pointer back one commit while keeping all your edited files staged in your working directory.</p></div>
+    <div class="faq-answer"><p>Run <code>git reset --soft HEAD~1</code>. It steps the branch pointer back one commit while keeping all your file changes staged and ready to edit.</p></div>
   </div>
   <div class="faq-item">
     <button class="faq-question" type="button">
       <span>Should I use GitHub Desktop or the terminal?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Both work great—the terminal teaches you exact commands that transfer everywhere, while GitHub Desktop makes visual diffs and conflict resolution easy.</p></div>
+    <div class="faq-answer"><p>Use whichever gets you committing cleanly. Learning a handful of terminal commands pays off on remote servers and CI logs, while GitHub Desktop (or VS Code's Git panel) makes visual diffs and conflict resolution much easier.</p></div>
   </div>
-
   <div class="faq-item">
     <button class="faq-question" type="button">
       <span>When should I use git revert instead of git reset?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Use <code>git reset</code> only on local commits you have not pushed to a shared branch yet. Once a commit is pushed to <code>main</code> or a teammate's branch, always use <code>git revert &lt;hash&gt;</code>, which safely adds a new commit that undoes the change without rewriting shared history.</p></div>
+    <div class="faq-answer"><p>Keep <code>git reset</code> for unpushed local commits only. Once a commit is on <code>main</code> or a shared branch, use <code>git revert &lt;hash&gt;</code> so you undo the change with a new commit instead of rewriting everyone else's history.</p></div>
   </div>
   <div class="faq-item">
     <button class="faq-question" type="button">
-      <span>Why does GitHub say "detached HEAD" when I check out an old commit?</span><span class="faq-icon">+</span>
+      <span>Why does Git say "detached HEAD" when I check out an old commit?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Checking out a raw commit hash instead of a branch name puts you in detached HEAD state, meaning new commits will not belong to any branch. If you want to keep changes made there, run <code>git switch -c recovery-branch</code> immediately, or return with <code>git switch main</code>.</p></div>
+    <div class="faq-answer"><p>Checking out a raw commit hash instead of a branch name means new commits aren't attached to any branch. If you want to keep work you did there, run <code>git switch -c recovery-branch</code> right away, or jump back with <code>git switch main</code>.</p></div>
   </div>
 </div>
 

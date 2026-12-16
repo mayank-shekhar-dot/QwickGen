@@ -1132,51 +1132,36 @@ crossorigin="anonymous"></script>
   <main>
     <article>
 <figure style="margin:0 0 24px;"><img src="https://quickgenai.in/images/ai-agents-document-processing-ai-agents-system.jpeg" alt="Retrieval-Augmented Generation (RAG) Basics Explained" loading="lazy" width="1200" height="675" style="width:100%;height:auto;border-radius:12px;"></figure>
-<h2>Why Prompting Alone Fails on Private PDFs and Changing Docs</h2>
-<p>Standard language models only know what was in their training data. RAG solves that by fetching relevant snippets from your own documents right before generating an answer.</p>
+<h2>Why Prompting Alone Fails on Private Docs</h2>
+<p>Out of the box, an LLM only knows what was in its training data. It hasn't read your company's internal runbooks, your latest pricing PDF, or the support ticket a customer opened ten minutes ago.</p>
+<p>Retrieval-Augmented Generation (RAG) bridges that gap. Instead of stuffing an entire knowledge base into every prompt, your app searches for the handful of relevant passages at query time and hands them to the model as temporary reference material.</p>
 
-<h2>How a RAG Pipeline Works in 4 Steps</h2>
-<p>Every RAG system follows the same core loop.</p>
-<ul>
-  <li><strong>1. Chunking:</strong> Split long PDFs or docs into 300–500 word overlapping chunks.</li>
-  <li><strong>2. Embedding &amp; Indexing:</strong> Convert each chunk into a numeric vector and store it in a vector or hybrid search index.</li>
-  <li><strong>3. Retrieval:</strong> When a user asks a question, fetch the top 3–5 most relevant chunks.</li>
-  <li><strong>4. Grounded Generation:</strong> Pass those chunks into the prompt and instruct the model to cite only the provided context.</li>
-</ul>
+<h2>How a RAG Pipeline Actually Works</h2>
+<p>Every RAG system boils down to two phases: preparing your documents ahead of time, and fetching the right pieces when a user asks a question.</p>
+<p>First, you split long PDFs or Markdown files into manageable chunks—usually a few hundred words each, with a bit of overlap so sentences don't get sliced in half. Next, you run each chunk through an embedding model to turn its meaning into a numeric vector and store both the text and the vector in an index. When a user asks a question, you embed their query the same way, pull the top three to five closest chunks, and paste them into the prompt with strict instructions to answer only from that context.</p>
 
-<h2>Grounded Prompt Pattern</h2>
-<p>Anchor your generation step with an explicit refusal instruction so the model never fills gaps from memory:</p>
+<h2>Give the Model Permission to Say "I Don't Know"</h2>
+<p>Without a clear refusal rule, a helpful model will happily fill missing gaps from its own training memory. Anchor your prompt so it refuses when the retrieved snippets fall short:</p>
 <pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;"><code>Answer using ONLY the context below. If the answer is not in the context, say 'I do not have enough information.'
 
 Context:
 {retrieved_chunks}
 
 Question: {user_question}</code></pre>
+<p>When you're wiring up chunking scripts or debugging weird retrieval rankings, you can step through edge-case bugs faster with our <a href="https://quickgenai.in/ai-tools/code-explainer">Code Explainer</a> or <a href="https://quickgenai.in/ai-tools/code-debugger">Code Debugger</a>.</p>
 
-<h2>Why RAG Systems Still Fail</h2>
-<ol>
-  <li>Chunks that are too small lose surrounding context; chunks that are too large waste tokens.</li>
-  <li>Pure vector search can miss exact product codes or error numbers—hybrid keyword + vector search helps.</li>
-  <li>Never skip source citations if users need to verify answers.</li>
-</ol>
-<p>When building or debugging your chunking and retrieval scripts, you can trace edge-case errors faster with our <a href="https://quickgenai.in/ai-tools/code-explainer">Code Explainer</a> or <a href="https://quickgenai.in/ai-tools/code-debugger">Code Debugger</a>.</p>
+<h2>Stop Guessing: Three Metrics That Tell You What Broke</h2>
+<p>Testing a RAG bot by "asking three questions and seeing if it feels better" will mislead you fast. Build a 25-question test sheet with known answers and source filenames, then track three things whenever you tweak the pipeline.</p>
+<p>Check <strong>context recall</strong> first: did the retriever actually fetch the right source chunk in the top-k results? If the answer never made it into the prompt, no amount of prompt engineering can save the reply. Second, check <strong>faithfulness</strong>: does every claim in the answer trace back to the retrieved text without outside invention? Third, check <strong>answer relevance</strong>: did the model answer the question cleanly instead of dumping unrelated paragraphs from the context?</p>
+<p>Separating retrieval failures from generation failures tells you immediately whether to fix your chunking and search index or tighten your system prompt. Log the retrieved chunk IDs and similarity scores on every production query so you can see the exact evidence the model saw whenever a user flags a bad answer.</p>
 
-<h2>Measuring RAG Quality With Three Lightweight Metrics</h2>
-<p>Guessing whether a chunk-size tweak improved your RAG bot by "trying three questions" is unreliable. Build a 25-question test sheet with known answers and source filenames, then score every pipeline change across three distinct metrics:</p>
-<ul>
-  <li><strong>Context Recall:</strong> Did the retriever fetch the exact source chunk containing the answer inside the top-k results? If not, no amount of prompt tuning will fix the final answer.</li>
-  <li><strong>Faithfulness (Groundedness):</strong> Does every claim in the generated reply trace directly back to the retrieved chunks without outside extrapolation?</li>
-  <li><strong>Answer Relevance:</strong> Did the response actually answer the user's question concisely rather than dumping unrelated paragraphs from the retrieved context?</li>
-</ul>
-<p>Separating retrieval failures (Context Recall) from generation failures (Faithfulness) immediately tells you whether to fix your chunking/search index or tighten your system prompt. Log the retrieved chunk IDs and similarity scores on every production query so you can inspect the exact evidence the model saw whenever a user reports a wrong answer.</p>
+<h2>Chunk Size and Overlap Trade-Offs</h2>
+<p>Chunking is the quietest lever in RAG quality. Slice a 40-page manual into tiny 150-token pieces, and a sentence like <em>"It expires after 14 days unless renewed"</em> gets separated from the heading that explains what <em>"It"</em> is. Jump to huge 2,000-token chunks, and your top-5 retrieval floods the prompt with noise.</p>
+<p>A practical starting point is 400 to 600 tokens per chunk with roughly 15% overlap (around 60 to 80 tokens), splitting on Markdown headings or paragraph breaks rather than mid-sentence character counts. Even better, prepend a short breadcrumb to each chunk before embedding it—something like <code>[Doc: refund-policy.md | Section: EU Returns]</code>—so short paragraphs keep their topic context.</p>
 
-<h2>Chunk Size vs. Overlap Trade-Offs</h2>
-<p>Chunking is the quietest lever in RAG accuracy. If you split a 40-page manual into 150-token slices, a sentence like <em>"It expires after 14 days unless renewed"</em> gets separated from the heading that tells you what <em>"It"</em> refers to. If you jump to 2,000-token chunks, your top-5 retrieval fills the prompt with noisy paragraphs that dilute the exact answer.</p>
-<p>A reliable starting baseline is <strong>400–600 tokens per chunk with 15% overlap (~60–80 tokens)</strong>, split on Markdown headings or paragraph boundaries rather than mid-sentence character counts. Better yet, prepend a lightweight breadcrumb header to every chunk before embedding it—for example, <code>[Doc: refund-policy.md | Section: EU Returns]</code>—so the embedding vector preserves topic context even for short paragraphs.</p>
-
-<h2>Hybrid Search + Tenant Filtering Pattern</h2>
-<p>Pure vector search excels at synonyms ("cancel subscription" matching "terminate membership") but often misses exact identifiers like <code>ERR-4091</code> or <code>SKU-882A</code>. Combining BM25 keyword search with vector similarity—and filtering permissions <em>inside</em> the query—solves both:</p>
-<pre><code># 1. Filter by tenant/user ACL BEFORE ranking top-k chunks
+<h2>Why Pure Vector Search Misses Error Codes</h2>
+<p>Dense vector search is great at synonyms: it knows "cancel subscription" is close to "terminate membership." Where it stumbles is exact identifiers like <code>ERR-4091</code> or <code>SKU-882A</code>. Pairing BM25 keyword search with vector similarity—and filtering permissions <em>inside</em> the query—fixes both:</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;"><code># 1. Filter by tenant/user ACL BEFORE ranking top-k chunks
 # 2. Merge vector similarity + keyword rank via Reciprocal Rank Fusion (RRF)
 def rrf_merge(vector_hits, keyword_hits, k=60):
     scores = {}
@@ -1186,7 +1171,7 @@ def rrf_merge(vector_hits, keyword_hits, k=60):
         scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (k + rank + 1)
     return sorted(scores.items(), key=lambda x: x[1], reverse=True)</code></pre>
 
-<h2>RAG Design Decisions Compared</h2>
+<h2>RAG Design Choices Compared</h2>
 <table>
   <thead>
     <tr>
@@ -1200,7 +1185,7 @@ def rrf_merge(vector_hits, keyword_hits, k=60):
     <tr>
       <td>Small Chunks (200–300 tokens)</td>
       <td>FAQs, glossaries, short API references</td>
-      <td>Low token cost; higher index size</td>
+      <td>Low token cost; larger index</td>
       <td>Loses surrounding definitions and caveats</td>
     </tr>
     <tr>
@@ -1211,7 +1196,7 @@ def rrf_merge(vector_hits, keyword_hits, k=60):
     </tr>
     <tr>
       <td>Dense Vector Search Only</td>
-      <td>Conceptual or paraphrased user queries</td>
+      <td>Conceptual or paraphrased queries</td>
       <td>Fast (~15–40 ms)</td>
       <td>Misses exact error codes, IDs, and acronyms</td>
     </tr>
@@ -1219,7 +1204,7 @@ def rrf_merge(vector_hits, keyword_hits, k=60):
       <td>Hybrid (BM25 + Vector + RRF)</td>
       <td>Support portals, codebases, catalogs</td>
       <td>Slightly slower; much higher recall</td>
-      <td>Requires tuning keyword vs. vector weights</td>
+      <td>Needs tuning for keyword vs. vector weights</td>
     </tr>
     <tr>
       <td>Cross-Encoder Reranker</td>
@@ -1230,11 +1215,15 @@ def rrf_merge(vector_hits, keyword_hits, k=60):
   </tbody>
 </table>
 
-<h2>Production Edge Cases That Break RAG Pipelines</h2>
+<h2>Production Bugs That Break RAG Apps</h2>
+<p>Never fetch global top-5 chunks and filter out unauthorized documents afterward. You'll either end up with zero allowed chunks for that user, or worse, leak a restricted snippet. Enforce <code>WHERE tenant_id = ?</code> inside the retrieval query itself.</p>
+<p>Watch out for stale chunks, too. When a policy PDF gets updated, delete every old chunk tied to that <code>document_id</code> before indexing the new version—otherwise the model will cite contradictory old and new rules side by side. And if you're ingesting two-column PDFs, skip naive text extractors that read straight across the page; use a layout-aware parser that outputs clean Markdown tables before chunking.</p>
+
+<h2>Sources &amp; Further Reading</h2>
 <ul>
-  <li><strong>ACL / permission leakage:</strong> Never fetch global top-5 chunks and filter out unauthorized docs afterward—you may end up with zero allowed chunks, or accidentally leak restricted snippets. Apply <code>WHERE tenant_id = ?</code> inside the retrieval query itself.</li>
-  <li><strong>Stale chunks after document updates:</strong> When a policy PDF is updated, delete all previous chunks linked to that <code>document_id</code> before inserting new ones, or the model will cite contradictory old and new rules side by side.</li>
-  <li><strong>Garbled multi-column PDFs:</strong> Basic text extractors read two-column PDFs straight across the page, scrambling tables. Convert PDFs with a layout-aware parser into clean Markdown tables before chunking.</li>
+  <li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Lewis et al. (2020) — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></li>
+  <li><a href="https://platform.openai.com/docs/guides/embeddings" target="_blank" rel="noopener noreferrer">OpenAI Platform Docs — Embeddings &amp; Retrieval</a></li>
+  <li><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener noreferrer">pgvector — Open-Source Vector Similarity Search for Postgres</a></li>
 </ul>
 
 <div class="faq-section">
@@ -1243,25 +1232,25 @@ def rrf_merge(vector_hits, keyword_hits, k=60):
     <button class="faq-question" type="button">
       <span>When should I choose RAG instead of fine-tuning?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Use RAG when your knowledge changes frequently (docs, policies, catalogs) or needs citations; use fine-tuning to teach a consistent style or narrow format.</p></div>
+    <div class="faq-answer"><p>Use RAG when your knowledge changes often (docs, policies, catalogs) or when users need source citations. Fine-tuning is better for teaching a consistent tone, format, or domain style.</p></div>
   </div>
   <div class="faq-item">
     <button class="faq-question" type="button">
       <span>Do I always need a dedicated vector database?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>For small projects under a few thousand chunks, SQLite or PostgreSQL with pgvector is more than enough.</p></div>
+    <div class="faq-answer"><p>No. For smaller apps under a few thousand or tens of thousands of chunks, PostgreSQL with pgvector or SQLite keeps your stack simple and lets you combine SQL metadata filters with vector search in one query.</p></div>
   </div>
   <div class="faq-item">
     <button class="faq-question" type="button">
       <span>What chunk size and overlap should I start with for a documentation chatbot?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Start with 400 to 600 tokens per chunk and roughly 15% overlap (60 to 80 tokens), splitting on headings and paragraphs first. Prepend the document title and section heading to each chunk so short paragraphs never lose their subject.</p></div>
+    <div class="faq-answer"><p>Start around 400 to 600 tokens per chunk with roughly 15% overlap (60 to 80 tokens), splitting on headings and paragraphs first. Prepend the document title and section heading to each chunk so short paragraphs keep their subject.</p></div>
   </div>
   <div class="faq-item">
     <button class="faq-question" type="button">
       <span>How do I stop my RAG system from leaking private documents across users?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Store tenant_id or user_role metadata on every chunk and enforce that filter inside the vector/hybrid search query before ranking top-k results. Never rely on prompt instructions like "only show the user's own data" for access control.</p></div>
+    <div class="faq-answer"><p>Store tenant_id or role metadata on every chunk and enforce that filter inside the database query before ranking top-k results. Never rely on a prompt instruction like "only show the user's own data" for access control.</p></div>
   </div>
 </div>
 

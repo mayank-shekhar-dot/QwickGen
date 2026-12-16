@@ -1132,50 +1132,32 @@ crossorigin="anonymous"></script>
   <main>
     <article>
 <figure style="margin:0 0 24px;"><img src="https://quickgenai.in/images/ai-driven-micro-learning-thumbnail.jpeg" alt="Note-Taking Systems for Computer Science Students" loading="lazy" width="1200" height="675" style="width:100%;height:auto;border-radius:12px;"></figure>
-<h2>Why Copy-Pasting Lecture Slides Fails During Exam Week</h2>
-<p>Copy-pasting entire lecture slides into a folder feels productive, but when exam week arrives you end up re-reading 300 pages from scratch.</p>
+<h2>Why Copy-Pasting Lecture Slides Fails</h2>
+<p>Downloading every slide deck into a semester folder feels organized right up until finals week—when you realize you have 300 slides to re-read from scratch and zero runnable code.</p>
+<p>Computer science notes shouldn't look like a transcript of the textbook. They work best when they act like a tiny, searchable cookbook you wrote for your future self.</p>
 
-<h2>What Belongs in Technical Notes</h2>
-<p>Keep notes short, searchable, and example-driven.</p>
-<ul>
-  <li><strong>Concept in 3 sentences:</strong> Write the definition in your own words—never paste textbook paragraphs verbatim.</li>
-  <li><strong>One minimal working snippet:</strong> A 6-line code block you actually ran beats a 2-page theory summary.</li>
-  <li><strong>Your own bug log:</strong> Save every tricky error you fixed along with why it happened.</li>
-</ul>
+<h2>What Actually Belongs in Technical Notes</h2>
+<p>Keep every note short enough to scan in thirty seconds. Summarize the core idea in two or three plain sentences using your own words—if you paste a textbook paragraph verbatim, you haven't tested whether you understand it yet.</p>
+<p>Pair that summary with one minimal code snippet you actually executed. Six lines that compile and print real output beat two pages of abstract theory. And whenever you lose an hour to a weird compiler or database error, write down the exact error string and the fix. That bug log becomes gold later.</p>
 
-<h2>Simple Markdown Note Template</h2>
-<p>Use this compact Markdown layout for every data structure or system concept you study:</p>
+<h2>A Compact Markdown Note Template</h2>
+<p>Here's a clean <a href="https://commonmark.org/" target="_blank" rel="noopener noreferrer">Markdown</a> skeleton I've used for algorithms and systems topics:</p>
 <pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;"><code># Topic: Binary Search
-- Idea: Halve sorted search space each step -> O(log n)
+- Idea: Halve sorted search space each step -&gt; O(log n)
 - Pitfall: Use mid = left + (right - left) // 2
 - Edge cases: Empty list, 1 element, target missing</code></pre>
+<p>Tag notes lightly by topic (<code>#python</code>, <code>#sql</code>, <code>#os</code>) instead of burying files six folders deep. And when you finish a topic, close your notes and rewrite the core snippet from memory before moving on.</p>
+<p>Whenever a dense textbook snippet or cryptic traceback slows down your cleanup, run it through the <a href="https://quickgenai.in/ai-tools/code-explainer">Code Explainer</a> or <a href="https://quickgenai.in/ai-tools/code-debugger">Code Debugger</a> before archiving it.</p>
 
-<h2>Habits That Improve Retention</h2>
-<ol>
-  <li>Review notes after 24 hours, 7 days, and 30 days using quick self-quizzes.</li>
-  <li>Tag notes by subject (<code>#python</code>, <code>#sql</code>, <code>#os</code>) rather than burying them 6 folders deep.</li>
-  <li>Close the notes and rewrite the code from memory before moving on.</li>
-</ol>
-<p>Whenever a textbook snippet or compiler error slows down your note cleanup, run it through the <a href="https://quickgenai.in/ai-tools/code-explainer">Code Explainer</a> or <a href="https://quickgenai.in/ai-tools/code-debugger">Code Debugger</a> before archiving the lesson.</p>
+<h2>The 15-Minute Friday Cleanup</h2>
+<p>Rough lecture notes rot quickly if you ignore them until exams. Block 15 minutes every Friday afternoon to tidy up the week's files. Pick one or two reusable ideas—like HTTP status codes, Git rebase flags, or Dijkstra's invariant—and move them out of your temporary semester folder into your permanent reference notes.</p>
+<p>Run every short code example once to make sure you didn't leave out an import. Then, if you want a quick self-check, paste your cleaned note into an AI chat and ask for three short-answer questions on edge cases and complexity, waiting for your answers before grading. By the end of a 14-week term, you'll have a personal engineering handbook ready for internship interviews.</p>
 
-<h2>The Weekly 15-Minute Consolidation Routine</h2>
-<p>Raw lecture notes decay fast if you never revisit them until finals week. Set a recurring 15-minute calendar block every Friday afternoon to process the week's rough files:</p>
-<ol>
-  <li><strong>Promote 1–2 evergreen notes:</strong> Move any reusable concept (like HTTP status codes, Git rebase commands, or Dijkstra's invariant) from your semester folder into your permanent topic vault.</li>
-  <li><strong>Test every code snippet once:</strong> Run the 6-line examples in your notes to confirm they still execute cleanly without missing imports.</li>
-  <li><strong>Generate 3 retrieval questions from your own text:</strong> Paste your cleaned Markdown note into an AI chat with a strict constraint: <em>"Using only the note below, write 3 short-answer questions that test edge cases and time complexity. Wait for my answers before grading."</em></li>
-</ol>
-<p>Over a 14-week semester, that 15-minute Friday habit builds a personal, battle-tested engineering handbook that stays useful long after the final exam ends. When you start internship interviews, you will already have clean, runnable examples and real debugging stories ready to review in minutes instead of digging through old university portals.</p>
-
-<h2>The Two-Vault Architecture: Semester Notes vs. Evergreen Reference</h2>
-<p>Most computer science students organize notes strictly by course code (<code>CS204/Week4.md</code>). That works until you graduate from Data Structures and realize your best explanation of Dijkstra's algorithm is buried inside an archived semester folder you never open again. Split your system into two lightweight layers:</p>
-<ul>
-  <li><strong>Inbox / Course Log:</strong> Dated lecture notes, assignment specs, and exam dates organized by semester.</li>
-  <li><strong>Evergreen Topic Vault:</strong> Clean, updated reference notes grouped by domain (<code>/algorithms</code>, <code>/sql</code>, <code>/linux-cli</code>, <code>/networking</code>) that you refine across multiple classes and internships.</li>
-</ul>
+<h2>Split Semester Logs From Evergreen Notes</h2>
+<p>Most students file everything under course codes like <code>CS204/Week4.md</code>. That works until next year when you need your SQL join notes and can't remember which class covered them. Keep two separate layers instead: a dated inbox for lectures, assignments, and exam dates, and an evergreen topic vault grouped by subject (<code>/algorithms</code>, <code>/sql</code>, <code>/linux-cli</code>, <code>/networking</code>) that you keep updating across classes.</p>
 
 <h2>CS Note-Taking Systems Compared</h2>
-<p>No single tool fits every class. Choose based on whether the course is math-heavy, systems-heavy, or project-based:</p>
+<p>Different courses call for different tools. Math-heavy theory classes don't fit the same workflow as a Python ML lab:</p>
 <table>
   <thead>
     <tr>
@@ -1225,20 +1207,26 @@ crossorigin="anonymous"></script>
   </tbody>
 </table>
 
-<h2>Example: The 60-Second Lab Bug Postmortem</h2>
-<p>The highest-ROI notes you will ever write are not lecture summaries—they are 5-line records of bugs that cost you an hour in lab. Next semester, when the same linker or database error appears, you solve it in ten seconds:</p>
+<h2>The 60-Second Lab Bug Postmortem</h2>
+<p>Honestly, the highest-value notes you'll ever write aren't lecture summaries. They're five-line records of bugs that cost you an hour in lab. Six months later, when the exact same database error pops up, you'll fix it in ten seconds:</p>
 <pre><code># Bug: PostgreSQL "operator does not exist: integer = text"
 - Context: Filtering user_id from Flask query param (`request.args.get("id")`)
 - Root Cause: Query params arrive as strings; SQLAlchemy compared string to INT column
 - Fix: Cast and validate early -&gt; `user_id = int(request.args["id"])` (return 400 on ValueError)
 - Rule: Never pass raw query string values into typed filters without explicit parsing.</code></pre>
 
-<h2>Edge Cases That Break Student Note Systems</h2>
+<h2>Four Traps That Break Student Note Systems</h2>
+<p>First, skip screenshot-only notes. Dropping 30 terminal screenshots or slide images into a doc makes text search useless—if you can't grep for an error message three weeks later, that note might as well not exist. Always copy error strings, CLI flags, and theorem names as plain text.</p>
+<p>Second, never save half-written pseudocode without its imports or sample inputs. Coming back to a broken snippet two days before an exam just forces you to re-derive the whole thing from scratch. Every code note should either run as-is or clearly state what setup it assumes.</p>
+<p>Third, watch out for "plugin procrastination." Tweaking custom CSS themes, graph animations, and auto-tagging scripts in <a href="https://help.obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian</a> feels productive, yet builds zero recall. Keep folders two levels deep at most and start writing.</p>
+<p>Finally, keep flashcards atomic. <a href="https://docs.ankiweb.net/" target="_blank" rel="noopener noreferrer">Anki</a> shines when you test one crisp fact—like "Worst-case time of QuickSort vs. MergeSort"—and fails miserably when you cram a 25-line class onto the back of a single card. Split big ideas into small, testable prompts you can answer in ten seconds.</p>
+
+<h2>Sources &amp; Further Reading</h2>
 <ul>
-  <li><strong>Screenshot-only lecture notes:</strong> Pasting 30 slide screenshots or terminal images into a doc makes text search impossible. Always transcribe error strings, CLI flags, and theorem names as plain text.</li>
-  <li><strong>Unrunnable pseudocode:</strong> Copying half a function from lecture slides without imports or sample inputs leaves you stuck during exam prep. Every code note should either compile/run as-is or clearly mark omitted setup.</li>
-  <li><strong>Plugin procrastination:</strong> Configuring custom CSS, graph animations, and auto-tagging scripts feels like studying, but builds zero recall. Keep your folder depth to two levels and start writing.</li>
-  <li><strong>Overstuffed flashcards:</strong> Anki works for atomic facts (e.g., "Worst-case time of QuickSort vs. MergeSort"), not entire 20-line implementations.</li>
+  <li><a href="https://commonmark.org/" target="_blank" rel="noopener noreferrer">CommonMark Specification</a> — clean, portable Markdown syntax for fenced code blocks and headings.</li>
+  <li><a href="https://help.obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian Official Help</a> — local Markdown vaults, internal linking, and search.</li>
+  <li><a href="https://jupyter.org/documentation" target="_blank" rel="noopener noreferrer">Project Jupyter Documentation</a> — executable notebooks for Python and data labs.</li>
+  <li><a href="https://docs.ankiweb.net/" target="_blank" rel="noopener noreferrer">Anki Manual</a> — spaced-repetition best practices for atomic flashcards.</li>
 </ul>
 
 <div class="faq-section">
@@ -1247,25 +1235,25 @@ crossorigin="anonymous"></script>
     <button class="faq-question" type="button">
       <span>Should I type notes or write by hand?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Handwriting diagrams and derivations helps memory, while Markdown files are unbeatable for runnable code snippets and searchability.</p></div>
+    <div class="faq-answer"><p>Both have a place. Handwriting diagrams, recursion trees, and math proofs helps memory, while Markdown files are unbeatable for runnable code snippets and instant search.</p></div>
   </div>
   <div class="faq-item">
     <button class="faq-question" type="button">
       <span>Can AI help turn notes into revision quizzes?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Yes—paste your own bullet notes into an AI chat and ask for 5 short-answer test questions.</p></div>
+    <div class="faq-answer"><p>Yes—paste your own short notes into an AI chat and ask for 5 short-answer test questions focused on edge cases, without revealing the answers until you reply.</p></div>
   </div>
   <div class="faq-item">
     <button class="faq-question" type="button">
       <span>Should I store my computer science notes in a Git repository?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Yes, storing Markdown notes in a private Git repository gives you free version history, effortless syncing across laptops, and instant grep search. Just make sure you never commit assignment solutions to a public repo while a course is active.</p></div>
+    <div class="faq-answer"><p>Yes. Keeping Markdown notes in a private <a href="https://git-scm.com/doc" target="_blank" rel="noopener noreferrer">Git</a> repo gives you version history, easy syncing across laptops, and fast grep search. Just never push assignment solutions to a public repo while a class is active.</p></div>
   </div>
   <div class="faq-item">
     <button class="faq-question" type="button">
       <span>How do I take notes during fast-paced live coding lectures?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Do not try to transcribe every keystroke the professor types. Instead, jot down timestamps, why a design choice was made, and any edge cases mentioned out loud—then clean up the runnable code snippet within 24 hours while it is fresh.</p></div>
+    <div class="faq-answer"><p>Don't try to type every character the professor writes. Jot down why a design choice was made and what edge cases came up, then clean up the runnable snippet within 24 hours while it's still fresh.</p></div>
   </div>
 </div>
 

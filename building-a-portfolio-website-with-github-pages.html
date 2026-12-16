@@ -1098,31 +1098,18 @@ crossorigin="anonymous"></script>
   <main>
     <article>
 <figure style="margin:0 0 24px;"><img src="https://quickgenai.in/images/ai-for-small-businesses-in-india-2026-thumbnail.jpeg" alt="Building a Fast Portfolio Website on GitHub Pages: Setup, Custom Domain, and SEO" loading="lazy" width="1200" height="675" style="width:100%;height:auto;border-radius:12px;"></figure>
-<h2>Why Static Sites on GitHub Pages Are Ideal for Students &amp; Creators</h2>
-<p>You do not need expensive monthly hosting to run a fast, reliable portfolio, blog, or tool directory. Static HTML, CSS, and JavaScript hosted on GitHub Pages load in milliseconds over a global CDN, include free HTTPS certificates, and deploy automatically every time you push to your repository.</p>
+<h2>Why Static Sites on GitHub Pages Work So Well</h2>
+<p>You don't need to pay \$15 a month for a VPS just to show off your projects or host a personal blog. Plain HTML, CSS, and JavaScript on <a href="https://docs.github.com/en/pages" target="_blank" rel="noopener noreferrer">GitHub Pages</a> load fast over a global CDN, come with free HTTPS, and redeploy automatically whenever you run <code>git push</code>.</p>
+<p>I've moved several side projects onto GitHub Pages after getting tired of maintaining server packages for sites that only change twice a month. There's no database to patch and no cold-start delay. Once it's set up, it just sits there and serves pages.</p>
 
-<h2>Step 1: Structure Your Repository Cleanly</h2>
-<ul>
-  <li>Keep <code>index.html</code> at the root of your published branch.</li>
-  <li>Organize images in <code>/images/</code> and compress large JPEGs/PNGs so mobile visitors load pages quickly.</li>
-  <li>Add a custom <code>404.html</code> page with navigation links back to your homepage so visitors never hit a dead end.</li>
-</ul>
+<h2>Start With a Clean Repository Structure</h2>
+<p>Most GitHub Pages headaches start with messy folders. Keep your <code>index.html</code> right at the root of your published branch (or in your build output directory) so the homepage resolves cleanly.</p>
+<p>Put your images inside an <code>/images/</code> directory and compress them before committing. A single uncompressed 4 MB PNG hero image will wreck your mobile load time faster than any JavaScript library. And don't skip a custom <code>404.html</code> page—if someone clicks an old link, give them your navigation bar and a clear path back home instead of GitHub's default error screen.</p>
+<p>If you're deploying plain HTML without Jekyll, drop an empty <code>.nojekyll</code> file at the root. Otherwise GitHub's Jekyll pipeline runs on every push and quietly ignores folders starting with an underscore, like <code>_assets/</code> or <code>_includes/</code>.</p>
 
-<h2>Step 2: Connect a Custom Domain With <code>CNAME</code> and HTTPS</h2>
-<p>To use your own domain (such as <code>example.com</code>), add a plain-text <code>CNAME</code> file at the root containing only your domain name, configure your DNS A records (or CNAME for <code>www</code>) to point to GitHub Pages, and enable <strong>Enforce HTTPS</strong> in your repository Settings → Pages.</p>
-
-<h2>Step 3: Avoid Common Static-Site SEO Mistakes</h2>
-<ul>
-  <li><strong>Clean Canonical URLs:</strong> GitHub Pages serves <code>about.html</code> at both <code>/about</code> and <code>/about.html</code>. Always add a <code>&lt;link rel="canonical"&gt;</code> tag so search engines index one consistent URL.</li>
-  <li><strong>Keep Backend Files Out of Search:</strong> If your repo also stores helper Python scripts or prototype pages, list them in <code>robots.txt</code> or add <code>noindex</code> tags.</li>
-  <li><strong>Maintain a Clean <code>sitemap.xml</code>:</strong> Only list live, original, indexable pages in your XML sitemap.</li>
-</ul>
-
-<h2>Step 4: Publish Real Projects and Tutorials</h2>
-<p>A portfolio with only a hero banner and three placeholder cards rarely stands out to recruiters or ad networks. Write short case studies explaining what problem each project solves, what bugs you fixed, and what you learned.</p>
-
-<h2>Step 5: DNS Records &amp; Custom <code>404.html</code> Setup</h2>
-<p>When pointing a custom apex domain (<code>example.com</code>) and its <code>www</code> subdomain to GitHub Pages, configure four <code>A</code> records at your DNS registrar alongside a <code>CNAME</code> record for <code>www</code>:</p>
+<h2>Wiring Up a Custom Domain and HTTPS</h2>
+<p>Using <code>username.github.io</code> is fine for a class assignment, though a custom domain looks much sharper on a resume. To bind your domain, create a plain-text file named <code>CNAME</code> (all caps, no extension) at the root of your repo with just your domain name inside—no <code>https://</code> and no trailing slash.</p>
+<p>Next, log into your DNS registrar and add the four apex <code>A</code> records from <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site" target="_blank" rel="noopener noreferrer">GitHub's custom domain docs</a> along with a <code>CNAME</code> record for <code>www</code>:</p>
 <pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.55;margin:16px 0 24px;"><code># Apex domain (@) A records pointing to GitHub Pages
 185.199.108.153
 185.199.109.153
@@ -1131,10 +1118,17 @@ crossorigin="anonymous"></script>
 
 # www subdomain CNAME record
 www  -&gt;  your-username.github.io</code></pre>
-<p>Next, create a root <code>404.html</code> file that matches your site header and footer. When a visitor mistypes a URL, GitHub Pages automatically serves <code>404.html</code> with an HTTP 404 status code—giving them a clean link back to your projects instead of GitHub's default Octocat error page. If you are deploying a pure static site (not Jekyll), add an empty <code>.nojekyll</code> file at the root so GitHub Pages skips Jekyll processing and serves folders starting with underscores (like <code>_assets/</code>) without stripping them.</p>
+<p>Wait a few minutes for DNS propagation, then open your repository's <strong>Settings → Pages</strong> and check <strong>Enforce HTTPS</strong>. If that checkbox is grayed out at first, give Let's Encrypt 10 or 15 minutes to issue the certificate and refresh the page.</p>
 
-<h2>Recommended GitHub Pages Repository Layout</h2>
-<p>A predictable folder structure keeps relative links, canonicals, and deployment scripts easy to maintain as your portfolio grows:</p>
+<h2>Fixing Static-Site SEO Quirks Early</h2>
+<p>GitHub Pages has one quirk that catches people off guard: it serves <code>about.html</code> at both <code>/about</code> and <code>/about.html</code>. Search engines can treat those as duplicate pages unless you tell them which one is authoritative. Add a <code>&lt;link rel="canonical"&gt;</code> tag in the <code>&lt;head&gt;</code> of every page pointing to your preferred URL format.</p>
+<p>Keep scratch files and prototypes out of search results, too. If your repo holds test scripts or half-finished drafts, block them in <code>robots.txt</code> or slap a <code>noindex</code> meta tag on them. Your <code>sitemap.xml</code> should only list live, finished pages you actually want people to find on Google.</p>
+
+<h2>Write Case Studies, Not Just Card Grids</h2>
+<p>Recruiters spend maybe 30 seconds scanning a portfolio. A grid of three cards that say "Weather App — React" tells them almost nothing about how you think. Instead, write a short page for each project explaining what broke while you built it, why you picked that database or layout, and what you'd change next time. Those real debugging stories are what get you interviews.</p>
+
+<h2>Recommended Repository Layout</h2>
+<p>Keeping a predictable folder layout makes relative links, canonicals, and deployment scripts much easier to maintain as you add more write-ups:</p>
 <table style="width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:15px;">
   <thead>
     <tr style="background:#f8fafc;">
@@ -1162,7 +1156,7 @@ www  -&gt;  your-username.github.io</code></pre>
     <tr>
       <td style="border:1px solid #e5e7eb;padding:10px 12px;"><code>404.html</code></td>
       <td style="border:1px solid #e5e7eb;padding:10px 12px;">Branded missing-page fallback</td>
-      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Use absolute paths (<code>/css/style.css</code>) so nested 404s style cleanly</td>
+      <td style="border:1px solid #e5e7eb;padding:10px 12px;">Use root-relative paths (<code>/css/style.css</code>) so nested 404s style cleanly</td>
     </tr>
     <tr>
       <td style="border:1px solid #e5e7eb;padding:10px 12px;"><code>projects/</code></td>
@@ -1172,18 +1166,23 @@ www  -&gt;  your-username.github.io</code></pre>
   </tbody>
 </table>
 
-<h2>GitHub Pages Pitfalls That Catch Developers Out</h2>
-<ul>
-  <li><strong>Forgetting that public repos expose your entire source history:</strong> Never hardcode API keys, private contact webhooks, or draft notes in a GitHub Pages repository—even if you delete them in a later commit, they remain visible in Git history.</li>
-  <li><strong>Using relative asset paths inside <code>404.html</code>:</strong> If someone visits <code>/projects/broken-link</code>, a relative <code>href="style.css"</code> resolves to <code>/projects/style.css</code> and breaks your page styling. Always use root-relative paths (<code>/style.css</code>) or full HTTPS URLs in <code>404.html</code>.</li>
-  <li><strong>Deploying a Single-Page App (React/Vue) without hash or 404 routing:</strong> Refreshing a client-side route like <code>/projects/weather-app</code> on GitHub Pages returns a 404 from the server unless you pre-render static HTML files for each route (using Astro, Eleventy, or Next.js static export).</li>
-  <li><strong>Leaving the <code>CNAME</code> file out of your build output:</strong> If you deploy from a <code>dist/</code> folder via GitHub Actions, make sure your workflow copies <code>CNAME</code> into <code>dist/</code>—otherwise every deploy resets your custom domain setting.</li>
-</ul>
+<h2>Mistakes That Trip Up Almost Everyone</h2>
+<p>First, remember that a public GitHub Pages repo exposes your entire Git history. Never commit an API key, private webhook URL, or draft note thinking you'll delete it in the next commit. Anyone can check out an older commit and grab it.</p>
+<p>Second, watch your asset paths inside <code>404.html</code>. If a visitor hits a broken nested URL like <code>/projects/old-demo</code> and your <code>404.html</code> uses a relative <code>href="style.css"</code>, the browser looks for <code>/projects/style.css</code> and renders an unstyled page. Always use root-relative paths like <code>/style.css</code> or full HTTPS URLs in <code>404.html</code>.</p>
+<p>Third, be careful with client-side routers in React or Vue. Refreshing <code>/projects/weather-app</code> on GitHub Pages hits the server directly and returns a 404 unless you pre-render static HTML files for each route (using Astro, Eleventy, or Next.js static export).</p>
+<p>Finally, if you build your site into a <code>dist/</code> folder via GitHub Actions, copy your <code>CNAME</code> file into <code>dist/</code> during the build. If you forget, every deploy wipes your custom domain setting in the repo dashboard.</p>
 
-<h2>Automating Pre-Deploy Checks With GitHub Actions</h2>
-<p>Even on a pure HTML/CSS portfolio, a tiny GitHub Actions workflow can catch broken internal links, missing <code>alt</code> attributes, or accidentally unescaped characters before your site goes live. Drop a workflow file at <code>.github/workflows/deploy.yml</code> that runs an HTML validator or link checker on every push to <code>main</code>, then deploys your clean static directory using <code>actions/deploy-pages</code>.</p>
-<p>Using the Actions deployment mode also means you do not have to commit compiled CSS or minified assets back into your source branch—your source stays tidy, and every pull request gets an automated sanity check before visitors ever see it.</p>
-<p>Once your portfolio is live, verify three final details in production: run PageSpeed Insights on your homepage and one case-study page to confirm your Core Web Vitals are green, submit your <code>sitemap.xml</code> in Google Search Console, and test your custom domain both with and without <code>www</code> to verify that HTTP requests redirect cleanly to HTTPS in a single hop.</p>
+<h2>Automating Checks With GitHub Actions</h2>
+<p>Even on a hand-written HTML portfolio, a tiny <a href="https://docs.github.com/en/actions" target="_blank" rel="noopener noreferrer">GitHub Actions</a> workflow saves you from embarrassing broken links. Drop a file at <code>.github/workflows/deploy.yml</code> that runs an HTML validator or link checker on every push to <code>main</code>, then publishes the clean output with <code>actions/deploy-pages</code>.</p>
+<p>Moving to Actions also keeps your source branch clean. You don't have to commit compiled CSS or minified assets back into Git just to make GitHub Pages serve them—every pull request gets an automated sanity check before visitors ever see it.</p>
+<p>Once your site is live, do three quick checks: run <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">PageSpeed Insights</a> on your homepage and one project page to make sure Core Web Vitals are green, submit your <code>sitemap.xml</code> in Google Search Console, and test both <code>http://</code> and <code>www</code> in an incognito window so you know they redirect cleanly to HTTPS in a single hop. Taking five minutes to verify those details right after launch prevents months of silent indexing issues.</p>
+
+<h2>Sources &amp; Further Reading</h2>
+<ul>
+  <li><a href="https://docs.github.com/en/pages" target="_blank" rel="noopener noreferrer">GitHub Pages Documentation</a> — repository setup, Jekyll behavior, and custom 404 handling.</li>
+  <li><a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site" target="_blank" rel="noopener noreferrer">Configuring a Custom Domain for GitHub Pages</a> — official apex A records, CNAME setup, and HTTPS troubleshooting.</li>
+  <li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" target="_blank" rel="noopener noreferrer">Google Search Central: Consolidate Duplicate URLs</a> — canonical tag best practices for <code>.html</code> vs. extensionless paths.</li>
+</ul>
 
 <div class="faq-section">
   <h2>Frequently Asked Questions</h2>
@@ -1191,31 +1190,31 @@ www  -&gt;  your-username.github.io</code></pre>
     <button class="faq-question" type="button">
       <span>Is GitHub Pages completely free for custom domains?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Yes, GitHub Pages supports public repositories and custom domains with free SSL/HTTPS certificates at no hosting cost.</p></div>
+    <div class="faq-answer"><p>Yes. GitHub Pages hosts public repositories with custom domains and free HTTPS certificates at zero hosting cost—you only pay your domain registrar for the domain name itself.</p></div>
   </div>
   <div class="faq-item">
     <button class="faq-question" type="button">
       <span>Can GitHub Pages run Python or PHP backends?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>No—GitHub Pages serves static files (HTML, CSS, JS, images) only. Any dynamic AI or database backend must run on a separate API server like Render, Railway, or Fly.io.</p></div>
+    <div class="faq-answer"><p>No. GitHub Pages only serves static files (HTML, CSS, JavaScript, and images). If you need a database or server-side API, host that backend separately on Render, Railway, or Fly.io and call it from your frontend.</p></div>
   </div>
   <div class="faq-item">
     <button class="faq-question" type="button">
       <span>How long does GitHub Pages take to update after git push?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Most deployments go live within 30 to 90 seconds after pushing to your configured branch.</p></div>
+    <div class="faq-answer"><p>Usually 30 to 90 seconds. You can watch the live build and deploy status under the Actions tab in your repository.</p></div>
   </div>
   <div class="faq-item">
     <button class="faq-question" type="button">
       <span>How do I add a working contact form on a static GitHub Pages site?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Since GitHub Pages has no server-side runtime, point your HTML form's action attribute to a static-friendly form endpoint like Formspree, Web3Forms, or a lightweight Cloudflare Worker that forwards submissions to your email securely.</p></div>
+    <div class="faq-answer"><p>Point your HTML form's <code>action</code> attribute to a static form endpoint like Formspree or Web3Forms, or write a small Cloudflare Worker that forwards form submissions to your email.</p></div>
   </div>
   <div class="faq-item">
     <button class="faq-question" type="button">
       <span>Should I use username.github.io or a project repository for my portfolio?</span><span class="faq-icon">+</span>
     </button>
-    <div class="faq-answer"><p>Use username.github.io so your site serves from the root path (/) instead of a /repo-name/ subfolder. Serving from root prevents broken absolute image paths and keeps your URLs clean if you later attach a custom domain.</p></div>
+    <div class="faq-answer"><p>Use <code>username.github.io</code> so your site serves from the root path (<code>/</code>) instead of a <code>/repo-name/</code> subfolder. That keeps root-relative image and CSS paths working cleanly.</p></div>
   </div>
 </div>
 
